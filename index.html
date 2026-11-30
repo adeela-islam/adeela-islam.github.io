@@ -98,7 +98,7 @@
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
     }
 
     .nav-inner a {
@@ -149,13 +149,14 @@
       top: 104px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
+      align-items: center;
     }
 
+    /* Round Portrait Photo */
     .portrait-frame {
       width: 220px;
       height: 220px;
-      border-radius: 14px;
+      border-radius: 50%;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
@@ -167,6 +168,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      border-radius: 50%;
       display: block;
       user-select: none;
       -webkit-user-select: none;
@@ -178,6 +180,7 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
+      justify-content: center;
     }
 
     .social-link {
@@ -226,7 +229,7 @@
       line-height: 1.8;
       color: var(--ink-secondary);
       margin-bottom: 16px;
-      max-width: 860px;
+      max-width: 880px;
     }
 
     .bio-block p:last-child {
@@ -295,6 +298,99 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 12.5px;
       color: var(--ink-muted);
+    }
+
+    /* Experience & Education Rows */
+    .cv-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cv-row {
+      display: grid;
+      grid-template-columns: 46px 1fr auto;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .cv-row:first-child {
+      padding-top: 4px;
+    }
+
+    .cv-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .inst-logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 5px;
+      flex-shrink: 0;
+    }
+
+    .inst-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .inst-fallback {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: #18181b;
+      letter-spacing: -0.02em;
+    }
+
+    .cv-main {
+      min-width: 0;
+    }
+
+    .cv-role {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .cv-org {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    .cv-note {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .cv-meta {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .cv-period {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+
+    .cv-loc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-top: 2px;
     }
 
     /* Publications */
@@ -531,7 +627,7 @@
       border-radius: 8px;
     }
 
-    /* Footer & Visitor Stats */
+    /* Footer & Country Visitor Stats */
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
@@ -544,9 +640,17 @@
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      gap: 24px;
       font-size: 13.5px;
       color: var(--ink-muted);
+    }
+
+    .visitor-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
     }
 
     .visitor-stats {
@@ -555,7 +659,9 @@
       color: var(--ink-muted);
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
     }
 
     .visitor-stats strong {
@@ -565,6 +671,32 @@
 
     .stat-sep {
       color: var(--border-strong);
+    }
+
+    .country-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: flex-end;
+      max-width: 620px;
+    }
+
+    .country-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .country-chip strong {
+      color: var(--ink);
+      font-weight: 500;
     }
 
     /* Back to Top */
@@ -608,6 +740,15 @@
         text-align: center;
         font-size: 38px;
       }
+      .cv-row {
+        grid-template-columns: 42px 1fr;
+        gap: 14px;
+      }
+      .cv-meta {
+        grid-column: 2;
+        text-align: left;
+        margin-top: 2px;
+      }
       .pub-entry {
         grid-template-columns: 1fr;
         gap: 18px;
@@ -617,8 +758,12 @@
       }
       .footer-inner {
         flex-direction: column;
-        gap: 12px;
+        align-items: center;
         text-align: center;
+      }
+      .visitor-panel, .visitor-stats, .country-strip {
+        align-items: center;
+        justify-content: center;
       }
     }
   </style>
@@ -629,6 +774,8 @@
     <div class="nav-inner">
       <a href="#about">About</a>
       <a href="#news">News</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
       <a href="#publications">Publications</a>
       <a href="mailto:adeela.islam@iit.it">Contact</a>
       <button class="theme-btn" id="themeToggle" aria-label="Switch theme" title="Switch theme">
@@ -684,6 +831,7 @@
 
     <main class="main-column">
 
+      <!-- About -->
       <section id="about">
         <h1 class="hero-name">Adeela Islam</h1>
         <div class="bio-block">
@@ -699,6 +847,7 @@
         </div>
       </section>
 
+      <!-- News -->
       <section id="news">
         <h2 class="section-heading">News</h2>
         <div class="news-scroll">
@@ -755,6 +904,122 @@
         </div>
       </section>
 
+      <!-- Research Experience -->
+      <section id="experience">
+        <h2 class="section-heading">Research Experience</h2>
+        <div class="cv-list">
+
+          <div class="cv-row">
+            <div class="inst-logo">
+              <img src="https://www.google.com/s2/favicons?domain=iit.it&sz=128" alt="IIT" onerror="this.outerHTML='<span class=\'inst-fallback\'>IIT</span>'">
+            </div>
+            <div class="cv-main">
+              <div class="cv-role">Doctoral Researcher</div>
+              <div class="cv-org"><a href="https://www.iit.it/" target="_blank">Italian Institute of Technology</a></div>
+            </div>
+            <div class="cv-meta">
+              <div class="cv-period">Nov 2023 – Present</div>
+              <div class="cv-loc">Genoa, Italy</div>
+            </div>
+          </div>
+
+          <div class="cv-row">
+            <div class="inst-logo">
+              <img src="https://www.google.com/s2/favicons?domain=mpi-inf.mpg.de&sz=128" alt="MPI" onerror="this.outerHTML='<span class=\'inst-fallback\'>MPI</span>'">
+            </div>
+            <div class="cv-main">
+              <div class="cv-role">Visiting Doctoral Researcher</div>
+              <div class="cv-org"><a href="https://www.mpi-inf.mpg.de/" target="_blank">Max Planck Institute for Informatics</a></div>
+            </div>
+            <div class="cv-meta">
+              <div class="cv-period">Dec 2025 – May 2026</div>
+              <div class="cv-loc">Saarbrücken, Germany</div>
+            </div>
+          </div>
+
+          <div class="cv-row">
+            <div class="inst-logo">
+              <img src="https://www.google.com/s2/favicons?domain=unive.it&sz=128" alt="Ca' Foscari" onerror="this.outerHTML='<span class=\'inst-fallback\'>CF</span>'">
+            </div>
+            <div class="cv-main">
+              <div class="cv-role">Visiting Doctoral Researcher</div>
+              <div class="cv-org"><a href="https://www.unive.it/" target="_blank">Ca' Foscari University of Venice</a></div>
+              <div class="cv-note">Supervisor: Prof. Marcello Pelillo</div>
+            </div>
+            <div class="cv-meta">
+              <div class="cv-period">Oct 2025</div>
+              <div class="cv-loc">Venice, Italy</div>
+            </div>
+          </div>
+
+          <div class="cv-row">
+            <div class="inst-logo">
+              <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
+            </div>
+            <div class="cv-main">
+              <div class="cv-role">Researcher</div>
+              <div class="cv-org"><a href="http://pu.edu.pk/" target="_blank">University of the Punjab</a></div>
+            </div>
+            <div class="cv-meta">
+              <div class="cv-period">Jan 2021 – Jun 2023</div>
+              <div class="cv-loc">Lahore, Pakistan</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section id="education">
+        <h2 class="section-heading">Education</h2>
+        <div class="cv-list">
+
+          <div class="cv-row">
+            <div class="inst-logo">
+              <img src="https://www.google.com/s2/favicons?domain=unige.it&sz=128" alt="University of Genoa" onerror="this.outerHTML='<span class=\'inst-fallback\'>UNIGE</span>'">
+            </div>
+            <div class="cv-main">
+              <div class="cv-role">PhD in Computational Vision, Automatic Recognition and Learning</div>
+              <div class="cv-org"><a href="https://unige.it/" target="_blank">University of Genoa</a></div>
+            </div>
+            <div class="cv-meta">
+              <div class="cv-period">Nov 2023 – Present</div>
+              <div class="cv-loc">Genoa, Italy</div>
+            </div>
+          </div>
+
+          <div class="cv-row">
+            <div class="inst-logo">
+              <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
+            </div>
+            <div class="cv-main">
+              <div class="cv-role">Master of Philosophy in Computer Science</div>
+              <div class="cv-org"><a href="http://pu.edu.pk/" target="_blank">University of the Punjab</a></div>
+            </div>
+            <div class="cv-meta">
+              <div class="cv-period">Oct 2018 – Nov 2020</div>
+              <div class="cv-loc">Lahore, Pakistan</div>
+            </div>
+          </div>
+
+          <div class="cv-row">
+            <div class="inst-logo">
+              <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
+            </div>
+            <div class="cv-main">
+              <div class="cv-role">Bachelor of Science in Information Technology</div>
+              <div class="cv-org"><a href="http://pu.edu.pk/" target="_blank">University of the Punjab</a></div>
+            </div>
+            <div class="cv-meta">
+              <div class="cv-period">Oct 2014 – Jul 2018</div>
+              <div class="cv-loc">Lahore, Pakistan</div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Publications -->
       <section id="publications">
         <h2 class="section-heading">Selected Publications</h2>
         
@@ -880,10 +1145,13 @@
   <footer>
     <div class="footer-inner">
       <div>&copy; 2026 Adeela Islam</div>
-      <div class="visitor-stats">
-        <span>Total visits: <strong id="totalVisits">—</strong></span>
-        <span class="stat-sep">/</span>
-        <span>Today: <strong id="todayVisits">—</strong></span>
+      <div class="visitor-panel">
+        <div class="visitor-stats">
+          <span>Total visits: <strong id="totalVisits">—</strong></span>
+          <span class="stat-sep">/</span>
+          <span>Today: <strong id="todayVisits">—</strong></span>
+        </div>
+        <div class="country-strip" id="countryStrip"></div>
       </div>
     </div>
   </footer>
@@ -916,14 +1184,22 @@
       applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
 
-    // 2. Visitor Counter (Total & Today)
-    (function trackVisitors() {
+    // 2. Visitor Counter (Total, Today & Country-Wise)
+    (async function trackVisitors() {
+      const NAMESPACE = 'adeela-islam-academic';
       const totalEl = document.getElementById('totalVisits');
       const todayEl = document.getElementById('todayVisits');
-      const todayKey = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
+      const countryStrip = document.getElementById('countryStrip');
+      const todayKey = new Date().toISOString().slice(0, 10);
 
-      // Fetch Total Visits
-      fetch('https://api.counterapi.dev/v1/adeela-islam-site/total/up')
+      // Helper: Convert 2-letter ISO code (e.g., "IT") to flag emoji
+      function codeToFlag(code) {
+        if (!code || code.length !== 2) return '🌐';
+        return String.fromCodePoint(...[...code.toUpperCase()].map(c => 127397 + c.charCodeAt(0)));
+      }
+
+      // A. Total Visits
+      fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/total/up`)
         .then(r => r.json())
         .then(d => {
           totalEl.textContent = (typeof d.count === 'number') ? d.count.toLocaleString() : '1';
@@ -934,19 +1210,79 @@
           totalEl.textContent = localTotal.toLocaleString();
         });
 
-      // Fetch Today's Visits (auto-resets daily via YYYY-MM-DD key)
-      fetch(`https://api.counterapi.dev/v1/adeela-islam-site/day-${todayKey}/up`)
+      // B. Today's Visits
+      fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/day-${todayKey}/up`)
         .then(r => r.json())
         .then(d => {
           todayEl.textContent = (typeof d.count === 'number') ? d.count.toLocaleString() : '1';
         })
         .catch(() => {
           const storedDate = localStorage.getItem('v_date');
-          let localToday = storedDate === todayKey ? parseInt(localStorage.getItem('v_today') || '0', 10) + 1 : 1;
+          const localToday = storedDate === todayKey ? parseInt(localStorage.getItem('v_today') || '0', 10) + 1 : 1;
           localStorage.setItem('v_date', todayKey);
           localStorage.setItem('v_today', localToday);
           todayEl.textContent = localToday.toLocaleString();
         });
+
+      // C. Country-Wise Visits
+      // Tracked countries list (automatically updates visitor's country + queries top countries)
+      const trackedCountries = ['IT', 'DE', 'PK', 'US', 'GB', 'FR', 'CH', 'CN', 'IN', 'CA', 'NL', 'ES', 'JP', 'KR', 'AU'];
+      let visitorCountryCode = null;
+      let visitorCountryName = null;
+
+      try {
+        const geoRes = await fetch('https://ipapi.co/json/');
+        const geo = await geoRes.json();
+        if (geo && geo.country_code) {
+          visitorCountryCode = geo.country_code.toUpperCase();
+          visitorCountryName = geo.country_name || visitorCountryCode;
+        }
+      } catch (e) {
+        try {
+          const geoRes2 = await fetch('https://ipwho.is/');
+          const geo2 = await geoRes2.json();
+          if (geo2 && geo2.country_code) {
+            visitorCountryCode = geo2.country_code.toUpperCase();
+            visitorCountryName = geo2.country || visitorCountryCode;
+          }
+        } catch (_) {}
+      }
+
+      if (visitorCountryCode && !trackedCountries.includes(visitorCountryCode)) {
+        trackedCountries.unshift(visitorCountryCode);
+      }
+
+      const countryResults = [];
+
+      await Promise.all(
+        trackedCountries.map(async (code) => {
+          const endpoint = (code === visitorCountryCode)
+            ? `https://api.counterapi.dev/v1/${NAMESPACE}/country-${code}/up`
+            : `https://api.counterapi.dev/v1/${NAMESPACE}/country-${code}`;
+          try {
+            const res = await fetch(endpoint);
+            if (!res.ok) return;
+            const data = await res.json();
+            if (data && typeof data.count === 'number' && data.count > 0) {
+              countryResults.push({ code, count: data.count });
+            }
+          } catch (_) {}
+        })
+      );
+
+      // Sort highest visits first
+      countryResults.sort((a, b) => b.count - a.count);
+
+      if (countryResults.length > 0) {
+        countryStrip.innerHTML = countryResults
+          .map(item => `<span class="country-chip" title="${item.code}">${codeToFlag(item.code)} ${item.code} <strong>${item.count.toLocaleString()}</strong></span>`)
+          .join('');
+      } else if (visitorCountryCode) {
+        // Fallback if counter API is unreachable
+        const localCountryCount = parseInt(localStorage.getItem(`vc_${visitorCountryCode}`) || '0', 10) + 1;
+        localStorage.setItem(`vc_${visitorCountryCode}`, localCountryCount);
+        countryStrip.innerHTML = `<span class="country-chip">${codeToFlag(visitorCountryCode)} ${visitorCountryName} <strong>${localCountryCount}</strong></span>`;
+      }
     })();
 
     // 3. Publication Abstracts & BibTeX
