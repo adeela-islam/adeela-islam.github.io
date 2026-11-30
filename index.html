@@ -3,59 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adeela Islam | Computational Vision Researcher</title>
+  <title>Adeela Islam</title>
   
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%231e293b%22/><text x=%2250%22 y=%2264%22 font-size=%2244%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22>AI</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%2318181b%22/><text x=%2250%22 y=%2265%22 font-size=%2244%22 font-family=%22Georgia, serif%22 fill=%22%23fafaf9%22 text-anchor=%22middle%22>AI</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   
   <style>
-    /* Theme Variables */
     :root, [data-theme="light"] {
-      --primary: #1e293b;
-      --primary-hover: #0f172a;
-      --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.08);
-      --bg: #f8fafc;
-      --nav-bg: rgba(248, 250, 252, 0.82);
-      --heading: #0f172a;
-      --text: #334155;
-      --mute: #64748b;
-      --card-bg: #ffffff;
-      --card-subtle: #f1f5f9;
-      --border: #e2e8f0;
-      --border-hover: #cbd5e1;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.03);
-      --shadow-md: 0 10px 30px -5px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.12);
-      --tag-bg: #f1f5f9;
-      --tag-text: #334155;
-      --avatar-border: #ffffff;
-      --border-radius: 16px;
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --surface-subtle: #f4f4f2;
+      --nav-bg: rgba(250, 250, 249, 0.88);
+      --ink: #18181b;
+      --ink-secondary: #3f3f46;
+      --ink-muted: #71717a;
+      --border: #e4e4e7;
+      --border-strong: #a1a1aa;
+      --link-underline: #d4d4d8;
+      --link-hover-underline: #18181b;
+      --btn-hover-bg: #18181b;
+      --btn-hover-text: #fafaf9;
+      --tag-bg: #f4f4f5;
+      --tag-text: #3f3f46;
     }
 
     [data-theme="dark"] {
-      --primary: #f1f5f9;
-      --primary-hover: #ffffff;
-      --accent: #60a5fa;
-      --accent-soft: rgba(96, 165, 250, 0.12);
-      --bg: #0b1120;
-      --nav-bg: rgba(11, 17, 32, 0.82);
-      --heading: #f8fafc;
-      --text: #cbd5e1;
-      --mute: #94a3b8;
-      --card-bg: #111827;
-      --card-subtle: #1e293b;
-      --border: #1e293b;
-      --border-hover: #334155;
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 10px 30px -5px rgba(0, 0, 0, 0.4);
-      --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
-      --tag-bg: #1e293b;
-      --tag-text: #cbd5e1;
-      --avatar-border: #1e293b;
+      --bg: #0e0e10;
+      --surface: #161618;
+      --surface-subtle: #1e1e21;
+      --nav-bg: rgba(14, 14, 16, 0.88);
+      --ink: #f4f4f5;
+      --ink-secondary: #d4d4d8;
+      --ink-muted: #8e8e93;
+      --border: #27272a;
+      --border-strong: #52525b;
+      --link-underline: #3f3f46;
+      --link-hover-underline: #f4f4f5;
+      --btn-hover-bg: #f4f4f5;
+      --btn-hover-text: #0e0e10;
+      --tag-bg: #222225;
+      --tag-text: #d4d4d8;
     }
 
     * {
@@ -71,693 +61,563 @@
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.7;
+      color: var(--ink-secondary);
+      line-height: 1.72;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    h1, h2, h3, h4, h5 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      color: var(--heading);
-      letter-spacing: -0.02em;
+    /* Editorial Links (Zero Blue) */
+    a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--link-underline);
+      transition: border-color 0.2s ease, opacity 0.2s ease;
     }
 
-    /* Navigation */
+    a:hover {
+      border-bottom-color: var(--link-hover-underline);
+    }
+
+    /* Top Navigation */
     nav {
       position: sticky;
       top: 0;
       z-index: 50;
       background: var(--nav-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 0;
-      transition: background-color 0.3s ease, border-color 0.3s ease;
     }
 
-    .nav-content {
-      max-width: 1280px;
+    .nav-inner {
+      max-width: 1340px;
       width: 92%;
       margin: 0 auto;
+      height: 64px;
       display: flex;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
+      gap: 28px;
     }
 
-    .nav-brand {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 16px;
-      color: var(--heading);
-      text-decoration: none;
-      letter-spacing: -0.01em;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--mute);
+    .nav-inner a {
+      font-size: 14px;
       font-weight: 500;
-      font-size: 14.5px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      transition: all 0.2s ease;
+      color: var(--ink-muted);
+      border-bottom: none;
+      letter-spacing: 0.01em;
     }
 
-    .nav-links a:hover {
-      color: var(--heading);
-      background: var(--accent-soft);
+    .nav-inner a:hover {
+      color: var(--ink);
     }
 
-    /* Theme Switch Button */
-    .theme-toggle {
+    .theme-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
-      margin-left: 8px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card-bg);
-      color: var(--heading);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
-    .theme-toggle:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      transform: translateY(-1px);
+    .theme-btn:hover {
+      border-color: var(--ink);
+      background: var(--surface-subtle);
     }
 
-    /* Wider Main Container */
-    .container {
-      max-width: 1280px;
+    /* Main Wide Layout */
+    .page-wrapper {
+      max-width: 1340px;
       width: 92%;
-      margin: 48px auto;
-      display: flex;
-      gap: 68px;
-      align-items: flex-start;
-      min-height: 80vh;
+      margin: 64px auto 80px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 84px;
+      align-items: start;
     }
 
-    /* Sidebar */
-    .sidebar {
-      width: 310px;
-      flex-shrink: 0;
+    /* Left Profile Column */
+    .profile-rail {
       position: sticky;
       top: 104px;
-      text-align: left;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
     }
 
-    .avatar-wrap {
-      position: relative;
-      width: 190px;
-      height: 190px;
+    .portrait-frame {
+      width: 220px;
+      height: 220px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
       margin-bottom: 24px;
+      position: relative;
     }
 
-    .avatar-wrap::before {
-      content: '';
-      position: absolute;
-      inset: -6px;
-      background: linear-gradient(135deg, var(--accent), #818cf8);
-      border-radius: 50%;
-      z-index: 0;
-      opacity: 0.22;
-      filter: blur(14px);
-    }
-
-    .avatar {
+    .portrait-frame img {
       width: 100%;
       height: 100%;
-      border-radius: 50%;
-      border: 4px solid var(--avatar-border);
-      box-shadow: var(--shadow-md);
       object-fit: cover;
-      position: relative;
-      z-index: 1;
-      background: var(--border);
+      display: block;
       user-select: none;
       -webkit-user-select: none;
       -webkit-touch-callout: none;
       pointer-events: none;
-      transition: border-color 0.3s ease;
     }
 
-    .sidebar h1 {
-      font-size: 34px;
-      line-height: 1.15;
-      margin-bottom: 8px;
-    }
-
-    .sidebar .subtitle {
-      font-size: 15.5px;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .sidebar .affiliation {
-      font-size: 14px;
-      color: var(--mute);
-      margin-bottom: 22px;
-      line-height: 1.5;
-    }
-
-    /* Social Icon Buttons */
-    .icon-links {
+    .social-row {
       display: flex;
       gap: 10px;
-      margin-bottom: 24px;
       flex-wrap: wrap;
     }
 
-    .icon-btn {
+    .social-link {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-secondary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      color: var(--mute);
-      text-decoration: none;
-      transition: all 0.22s ease;
-      box-shadow: var(--shadow-sm);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.2s ease;
     }
 
-    .icon-btn:hover {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
+    .social-link:hover {
+      background: var(--btn-hover-bg);
+      color: var(--btn-hover-text);
+      border-color: var(--btn-hover-bg);
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
     }
 
-    /* Main Content */
-    .content {
-      flex: 1;
+    /* Right Content Column */
+    .main-column {
       min-width: 0;
     }
 
     section {
-      margin-bottom: 64px;
+      margin-bottom: 72px;
     }
 
-    .section-title {
-      font-size: 26px;
-      margin-bottom: 24px;
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .section-title::after {
-      content: '';
-      display: block;
-      width: 36px;
-      height: 3.5px;
-      background: var(--accent);
-      border-radius: 99px;
-      opacity: 0.85;
-    }
-
-    /* Card Styling */
-    .card-style {
-      background: var(--card-bg);
-      padding: 28px 32px;
-      border-radius: var(--border-radius);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
-      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
-    }
-
-    .about-text {
-      font-size: 15.8px;
-      line-height: 1.8;
-    }
-
-    .about-text a {
-      color: var(--accent);
-      text-decoration: none;
+    /* Hero Name Header */
+    .hero-name {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 46px;
       font-weight: 500;
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.2s ease;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 24px;
     }
 
-    .about-text a:hover {
-      border-bottom-color: var(--accent);
+    .bio-block p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--ink-secondary);
+      margin-bottom: 16px;
+      max-width: 860px;
     }
 
-    /* News Section */
-    .news-container {
-      max-height: 310px;
+    .bio-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bio-block strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Section Headings */
+    .section-heading {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* News List */
+    .news-scroll {
+      max-height: 290px;
       overflow-y: auto;
-      padding-right: 12px;
+      padding-right: 14px;
     }
 
-    .news-container::-webkit-scrollbar {
-      width: 5px;
+    .news-scroll::-webkit-scrollbar {
+      width: 4px;
     }
-    .news-container::-webkit-scrollbar-track {
+    .news-scroll::-webkit-scrollbar-track {
       background: transparent;
     }
-    .news-container::-webkit-scrollbar-thumb {
-      background: var(--border-hover);
-      border-radius: 99px;
+    .news-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
     }
 
     .news-list {
       list-style: none;
     }
 
-    .news-item {
-      display: flex;
-      gap: 20px;
+    .news-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 16px;
       padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-      font-size: 14.8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 15px;
       align-items: baseline;
     }
 
-    .news-item:first-child {
+    .news-row:first-child {
       padding-top: 0;
     }
 
-    .news-item:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
+    .news-row:last-child {
       border-bottom: none;
+      padding-bottom: 0;
     }
 
     .news-date {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      font-weight: 600;
-      min-width: 88px;
-      color: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .news-item a {
-      color: var(--heading);
-      text-decoration: none;
-      font-weight: 600;
-      border-bottom: 1px solid var(--border-hover);
-      transition: all 0.2s ease;
-    }
-
-    .news-item a:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
+      font-size: 12.5px;
+      color: var(--ink-muted);
     }
 
     /* Publications */
-    .pub-list {
+    .pub-stack {
       display: flex;
       flex-direction: column;
-      gap: 22px;
     }
 
-    .pub-item {
-      display: flex;
-      gap: 28px;
-      align-items: center;
-      padding: 24px 28px;
+    .pub-entry {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 32px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
     }
 
-    .pub-item:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-hover);
+    .pub-entry:first-child {
+      padding-top: 4px;
     }
 
-    .pub-thumb {
-      width: 210px;
-      flex-shrink: 0;
-      border-radius: 10px;
+    .pub-entry:last-child {
+      border-bottom: none;
+    }
+
+    .pub-media {
+      width: 100%;
+      border-radius: 8px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: var(--card-subtle);
+      background: var(--surface);
       cursor: zoom-in;
     }
 
-    .pub-thumb img {
+    .pub-media img {
       width: 100%;
       height: auto;
       display: block;
-      object-fit: cover;
       transition: transform 0.35s ease;
     }
 
-    .pub-thumb:hover img {
-      transform: scale(1.04);
-    }
-
-    .pub-body {
-      flex: 1;
-      min-width: 0;
+    .pub-media:hover img {
+      transform: scale(1.03);
     }
 
     .pub-title {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 1.35;
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.32;
+      color: var(--ink);
       margin-bottom: 6px;
-      color: var(--heading);
     }
 
     .pub-authors {
-      font-size: 14.2px;
-      margin-bottom: 5px;
-      color: var(--mute);
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
     }
 
     .pub-authors u {
-      color: var(--heading);
-      font-weight: 600;
+      color: var(--ink);
+      font-weight: 500;
       text-decoration: none;
-      border-bottom: 1.5px solid var(--accent);
+      border-bottom: 1px solid var(--border-strong);
     }
 
     .pub-venue {
-      font-size: 13.8px;
-      color: var(--mute);
-      margin-bottom: 12px;
+      font-size: 14px;
       font-style: italic;
+      color: var(--ink-secondary);
+      margin-bottom: 12px;
     }
 
-    .pub-tags {
-      margin-bottom: 14px;
+    .pub-meta-row {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
-    }
-
-    .ptag {
-      display: inline-block;
-      padding: 3px 11px;
-      border-radius: 99px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 600;
-      background-color: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    /* Action Pills */
-    .pub-btns {
-      display: flex;
+      align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
-    .pbtn {
-      padding: 5px 13px;
+    .venue-tag {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 600;
-      border: 1px solid var(--border-hover);
-      background: transparent;
-      border-radius: 7px;
-      text-decoration: none;
-      color: var(--text);
-      transition: all 0.2s ease;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 4px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      margin-right: 4px;
+    }
+
+    .action-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
       cursor: pointer;
+      display: inline-block;
+      transition: all 0.18s ease;
     }
 
-    .pbtn:hover, .pbtn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+    .action-btn:hover, .action-btn.active {
+      background: var(--btn-hover-bg);
+      color: var(--btn-hover-text);
+      border-color: var(--btn-hover-bg);
     }
 
     /* Inline Abstract Drawer */
-    .pub-expand {
+    .abs-drawer {
       display: none;
       margin-top: 14px;
-      padding: 16px 18px;
-      background: var(--card-subtle);
-      border-left: 3px solid var(--accent);
-      border-radius: 8px;
-      font-size: 14.2px;
-      color: var(--text);
-      line-height: 1.65;
-      animation: fadeIn 0.22s ease;
-    }
-
-    .expand-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(-4px); }
-      to   { opacity: 1; transform: translateY(0); }
+      padding: 16px 20px;
+      background: var(--surface-subtle);
+      border-left: 2px solid var(--ink);
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--ink-secondary);
     }
 
     /* BibTeX Modal */
-    .popup-modal {
+    .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.65);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(4px);
       z-index: 9999;
       justify-content: center;
       align-items: center;
       padding: 20px;
     }
 
-    .popup-content {
-      background: var(--card-bg);
+    .modal-box {
+      background: var(--surface);
       border: 1px solid var(--border);
       width: 100%;
-      max-width: 680px;
-      max-height: 85vh;
-      border-radius: var(--border-radius);
-      box-shadow: var(--shadow-lg);
-      display: flex;
-      flex-direction: column;
+      max-width: 660px;
+      border-radius: 10px;
       overflow: hidden;
-      animation: zoomIn 0.2s ease;
     }
 
-    .popup-header {
-      padding: 16px 24px;
+    .modal-head {
+      padding: 14px 20px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--card-subtle);
     }
 
-    .popup-title {
+    .modal-head span {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--heading);
+      font-size: 12px;
+      font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
+      color: var(--ink);
     }
 
-    .popup-close {
-      background: transparent;
+    .modal-close {
+      background: none;
       border: none;
-      font-size: 24px;
-      line-height: 1;
+      font-size: 22px;
+      color: var(--ink-muted);
       cursor: pointer;
-      color: var(--mute);
-      transition: color 0.2s;
+      line-height: 1;
     }
 
-    .popup-close:hover {
-      color: var(--heading);
+    .modal-close:hover {
+      color: var(--ink);
     }
 
-    .popup-body {
-      padding: 24px;
-      overflow-y: auto;
+    .modal-body {
+      padding: 20px;
     }
 
-    .popup-body pre {
+    .modal-body pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
       white-space: pre-wrap;
       word-break: break-word;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      background: var(--card-subtle);
-      color: var(--text);
-      padding: 18px;
-      border-radius: 10px;
+      background: var(--surface-subtle);
+      color: var(--ink);
+      padding: 16px;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      line-height: 1.6;
     }
 
-    .popup-footer {
-      padding: 14px 24px;
+    .modal-foot {
+      padding: 12px 20px;
       border-top: 1px solid var(--border);
-      background: var(--card-subtle);
       display: flex;
       justify-content: flex-end;
     }
 
-    .copy-btn {
-      padding: 8px 18px;
+    .copy-bib-btn {
+      font-family: 'Inter', sans-serif;
       font-size: 13px;
-      font-weight: 600;
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
+      font-weight: 500;
+      padding: 7px 16px;
+      border-radius: 6px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
       cursor: pointer;
-      transition: opacity 0.2s;
     }
 
-    .copy-btn:hover {
-      opacity: 0.9;
+    .copy-bib-btn:hover {
+      opacity: 0.88;
     }
 
     /* Image Zoom Modal */
-    .image-modal {
+    .zoom-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.88);
-      backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.86);
       z-index: 9999;
       justify-content: center;
       align-items: center;
-      padding: 40px;
-    }
-
-    .image-modal img {
-      max-width: 90%;
-      max-height: 90%;
-      border-radius: 12px;
-      box-shadow: var(--shadow-lg);
+      padding: 32px;
       cursor: zoom-out;
     }
 
-    @keyframes zoomIn {
-      from { opacity: 0; transform: scale(0.96); }
-      to   { opacity: 1; transform: scale(1); }
+    .zoom-backdrop img {
+      max-width: 92%;
+      max-height: 92%;
+      border-radius: 8px;
     }
 
-    /* Footer & Visitor Counter */
+    /* Footer & Visitor Stats */
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
       margin-top: 40px;
-      background: var(--card-bg);
-      transition: background-color 0.3s ease, border-color 0.3s ease;
     }
 
-    .footer-content {
-      max-width: 1280px;
+    .footer-inner {
+      max-width: 1340px;
       width: 92%;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14px;
-      color: var(--mute);
+      font-size: 13.5px;
+      color: var(--ink-muted);
     }
 
-    .visitor-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      background: var(--card-subtle);
-      border: 1px solid var(--border);
-      border-radius: 99px;
+    .visitor-stats {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12.5px;
-      color: var(--text);
+      font-size: 12px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
-    .visitor-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    .visitor-stats strong {
+      color: var(--ink);
+      font-weight: 500;
     }
 
-    /* Scroll to Top Button */
+    .stat-sep {
+      color: var(--border-strong);
+    }
+
+    /* Back to Top */
     #backToTop {
       position: fixed;
-      bottom: 30px;
-      right: 30px;
-      width: 44px;
-      height: 44px;
-      background-color: var(--card-bg);
-      color: var(--heading);
+      bottom: 28px;
+      right: 28px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      cursor: pointer;
+      background: var(--surface);
+      color: var(--ink);
       display: none;
       align-items: center;
       justify-content: center;
-      box-shadow: var(--shadow-md);
-      transition: all 0.25s ease;
+      cursor: pointer;
+      transition: all 0.2s ease;
       z-index: 100;
     }
 
     #backToTop:hover {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-      transform: translateY(-3px);
+      background: var(--btn-hover-bg);
+      color: var(--btn-hover-text);
+      border-color: var(--btn-hover-bg);
     }
 
-    /* Responsive Breakpoints */
-    @media (max-width: 920px) {
-      .container {
-        flex-direction: column;
+    /* Responsive */
+    @media (max-width: 940px) {
+      .page-wrapper {
+        grid-template-columns: 1fr;
         gap: 40px;
-        margin: 32px auto;
+        margin: 40px auto 60px;
       }
-      .sidebar {
-        width: 100%;
+      .profile-rail {
         position: static;
-        text-align: center;
-        display: flex;
-        flex-direction: column;
         align-items: center;
+        text-align: center;
       }
-      .icon-links {
-        justify-content: center;
+      .hero-name {
+        text-align: center;
+        font-size: 38px;
       }
-      .pub-item {
-        flex-direction: column;
-        align-items: flex-start;
+      .pub-entry {
+        grid-template-columns: 1fr;
+        gap: 18px;
       }
-      .pub-thumb {
-        width: 100%;
+      .pub-media {
         max-width: 280px;
       }
-      .footer-content {
+      .footer-inner {
         flex-direction: column;
-        gap: 14px;
+        gap: 12px;
         text-align: center;
       }
     }
@@ -766,79 +626,71 @@
 <body id="top">
 
   <nav>
-    <div class="nav-content">
-      <a href="#top" class="nav-brand">Adeela Islam</a>
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#news">News</a>
-        <a href="#publications">Publications</a>
-        <a href="mailto:adeela.islam@iit.it">Contact</a>
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Switch Theme">
-          <!-- Sun icon (shown in dark mode) -->
-          <svg id="sunIcon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <!-- Moon icon (shown in light mode) -->
-          <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-      </div>
+    <div class="nav-inner">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#publications">Publications</a>
+      <a href="mailto:adeela.islam@iit.it">Contact</a>
+      <button class="theme-btn" id="themeToggle" aria-label="Switch theme" title="Switch theme">
+        <svg id="sunIcon" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg id="moonIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
     </div>
   </nav>
 
-  <div class="container">
+  <div class="page-wrapper">
     
-    <aside class="sidebar">
-      <div class="avatar-wrap">
-        <img src="images/profile.jpg" class="avatar" alt="Adeela Islam">
-        <div style="position: absolute; inset: 0; z-index: 10;"></div>
+    <aside class="profile-rail">
+      <div class="portrait-frame">
+        <img src="images/profile.jpg" alt="Adeela Islam">
+        <div style="position:absolute; inset:0; z-index:5;"></div>
       </div>
-      <h1>Adeela Islam</h1>
-      <div class="subtitle">Doctoral Researcher</div>
-      <div class="affiliation">Italian Institute of Technology (IIT)<br>Genoa, Italy</div>
       
-      <div class="icon-links">
-        <a href="mailto:adeela.islam@iit.it" class="icon-btn" title="Email">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+      <div class="social-row">
+        <a href="mailto:adeela.islam@iit.it" class="social-link" title="Email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
             <path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
           </svg>
         </a>
-        <a href="https://scholar.google.com/citations?user=0br9IikAAAAJ&hl=en&oi=ao" target="_blank" class="icon-btn" title="Google Scholar">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <a href="https://scholar.google.com/citations?user=0br9IikAAAAJ&hl=en&oi=ao" target="_blank" class="social-link" title="Google Scholar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 14.72l5-2.45v3.72z"/>
           </svg>
         </a>
-        <a href="https://www.linkedin.com/in/adeela-islam-647504b6/" target="_blank" class="icon-btn" title="LinkedIn">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <a href="https://www.linkedin.com/in/adeela-islam-647504b6/" target="_blank" class="social-link" title="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
             <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
           </svg>
         </a>
-        <a href="https://github.com/adeeislam" target="_blank" class="icon-btn" title="GitHub">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <a href="https://github.com/adeeislam" target="_blank" class="social-link" title="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
           </svg>
         </a>
       </div>
     </aside>
 
-    <main class="content">
+    <main class="main-column">
 
       <section id="about">
-        <h2 class="section-title">About Me</h2>
-        <div class="card-style about-text">
-          <p style="margin-bottom: 16px;">
+        <h1 class="hero-name">Adeela Islam</h1>
+        <div class="bio-block">
+          <p>
             I am a final-year PhD student in Computational Vision at the <strong><a href="https://www.iit.it/" target="_blank">Italian Institute of Technology (IIT)</a></strong> in Genoa, Italy, advised by <a href="https://scholar.google.com/citations?user=LUzvbGIAAAAJ&hl=en" target="_blank">Dr. Alessio Del Bue</a> and <a href="https://www.vittoriomurino.com/" target="_blank">Prof. Dr. Vittorio Murino</a>. Previously, I was a Visiting Doctoral Researcher at the <strong><a href="https://www.mpi-inf.mpg.de/" target="_blank">Max-Planck-Institut für Informatik</a></strong> in Germany, under the supervision of <a href="https://people.mpi-inf.mpg.de/~golyanik/" target="_blank">Dr. Vladislav Golyanik</a> and <a href="https://people.mpi-inf.mpg.de/~theobalt/" target="_blank">Prof. Christian Theobalt</a>.
           </p>
-          <p style="margin-bottom: 16px;">
+          <p>
             My research focuses on 3D Computer Vision, Spatial Reasoning, and Generative Modeling, leveraging foundation models and multimodal representations for applications in shape correspondence, autonomous reassembly, robotic vision, and cultural heritage.
           </p>
           <p>
@@ -848,171 +700,157 @@
       </section>
 
       <section id="news">
-        <h2 class="section-title">News</h2>
-        <div class="card-style">
-          <div class="news-container">
-            <ul class="news-list">
-              <li class="news-item">
-                <span class="news-date">Jun 2026</span>
-                <span>🎉 One paper accepted at <a href="https://eccv.ecva.net/Conferences/2026" target="_blank">ECCV 2026</a>.</span>
-              </li>
-              <li class="news-item">
-                <span class="news-date">Dec 2025</span> 
-                <span>🎉 Started as a Visiting Doctoral Researcher at the <a href="https://www.mpi-inf.mpg.de/" target="_blank">Max-Planck-Institut für Informatik</a>, Germany.</span>
-              </li>
-              <li class="news-item">
-                <span class="news-date">Nov 2025</span>
-                <span>Attended the <a href="https://www.repairproject.eu/" target="_blank">RePAIR Project</a> meeting in Pompeii, Italy.</span>
-              </li>
-              <li class="news-item">
-                <span class="news-date">Sep 2025</span>
-                <span>Attended the <a href="https://www.m2lschool.org/" target="_blank">Mediterranean Machine Learning Summer School</a> in Split, Croatia.</span>
-              </li>
-              <li class="news-item">
-                <span class="news-date">Sep 2025</span>
-                <span>Attended <a href="https://sites.google.com/view/iciap25" target="_blank">ICIAP 2025</a> in Rome, Italy.</span>
-              </li>
-              <li class="news-item">
-                <span class="news-date">Aug 2025</span>
-                <span>Attended the <a href="https://www.oxfordml.school/" target="_blank">Oxford Machine Learning School</a> in Oxford, UK.</span>
-              </li>
-              <li class="news-item">
-                <span class="news-date">Jun 2025</span>
-                <span>🎉 One paper accepted at <a href="https://iccv.thecvf.com/" target="_blank">ICCV 2025</a>.</span>
-              </li>
-              <li class="news-item">
-                <span class="news-date">Apr 2025</span>
-                <span>Attended the <a href="https://www.repairproject.eu/" target="_blank">RePAIR Project</a> meeting in Pompeii, Italy.</span>
-              </li>
-              <li class="news-item">
-                <span class="news-date">Sep 2024</span>
-                <span>🎉 One paper accepted at <a href="https://neurips.cc/Conferences/2024" target="_blank">NeurIPS 2024</a>.</span>
-              </li>
-              <li class="news-item">
-                <span class="news-date">Sep 2024</span>
-                <span>Attended <a href="https://eccv.ecva.net/" target="_blank">ECCV 2024</a> in Milan, Italy.</span>
-              </li>
-              <li class="news-item">
-                <span class="news-date">Jul 2024</span>
-                <span>Attended the <a href="https://cmp.felk.cvut.cz/summerschool2024/" target="_blank">Vision and Sports Summer School</a> in Prague, Czech Republic.</span>
-              </li>
-              <li class="news-item">
-                <span class="news-date">Nov 2023</span>
-                <span>🎉 Began my PhD research journey at <a href="https://www.iit.it/it/people-profile/-/people/adeela-islam" target="_blank">Istituto Italiano di Tecnologia (IIT)</a>, Italy.</span>
-              </li>
-            </ul>
-          </div>
+        <h2 class="section-heading">News</h2>
+        <div class="news-scroll">
+          <ul class="news-list">
+            <li class="news-row">
+              <span class="news-date">Jun 2026</span>
+              <span>🎉 One paper accepted at <a href="https://eccv.ecva.net/Conferences/2026" target="_blank">ECCV 2026</a>.</span>
+            </li>
+            <li class="news-row">
+              <span class="news-date">Dec 2025</span> 
+              <span>🎉 Started as a Visiting Doctoral Researcher at the <a href="https://www.mpi-inf.mpg.de/" target="_blank">Max-Planck-Institut für Informatik</a>, Germany.</span>
+            </li>
+            <li class="news-row">
+              <span class="news-date">Nov 2025</span>
+              <span>Attended the <a href="https://www.repairproject.eu/" target="_blank">RePAIR Project</a> meeting in Pompeii, Italy.</span>
+            </li>
+            <li class="news-row">
+              <span class="news-date">Sep 2025</span>
+              <span>Attended the <a href="https://www.m2lschool.org/" target="_blank">Mediterranean Machine Learning Summer School</a> in Split, Croatia.</span>
+            </li>
+            <li class="news-row">
+              <span class="news-date">Sep 2025</span>
+              <span>Attended <a href="https://sites.google.com/view/iciap25" target="_blank">ICIAP 2025</a> in Rome, Italy.</span>
+            </li>
+            <li class="news-row">
+              <span class="news-date">Aug 2025</span>
+              <span>Attended the <a href="https://www.oxfordml.school/" target="_blank">Oxford Machine Learning School</a> in Oxford, UK.</span>
+            </li>
+            <li class="news-row">
+              <span class="news-date">Jun 2025</span>
+              <span>🎉 One paper accepted at <a href="https://iccv.thecvf.com/" target="_blank">ICCV 2025</a>.</span>
+            </li>
+            <li class="news-row">
+              <span class="news-date">Apr 2025</span>
+              <span>Attended the <a href="https://www.repairproject.eu/" target="_blank">RePAIR Project</a> meeting in Pompeii, Italy.</span>
+            </li>
+            <li class="news-row">
+              <span class="news-date">Sep 2024</span>
+              <span>🎉 One paper accepted at <a href="https://neurips.cc/Conferences/2024" target="_blank">NeurIPS 2024</a>.</span>
+            </li>
+            <li class="news-row">
+              <span class="news-date">Sep 2024</span>
+              <span>Attended <a href="https://eccv.ecva.net/" target="_blank">ECCV 2024</a> in Milan, Italy.</span>
+            </li>
+            <li class="news-row">
+              <span class="news-date">Jul 2024</span>
+              <span>Attended the <a href="https://cmp.felk.cvut.cz/summerschool2024/" target="_blank">Vision and Sports Summer School</a> in Prague, Czech Republic.</span>
+            </li>
+            <li class="news-row">
+              <span class="news-date">Nov 2023</span>
+              <span>🎉 Began my PhD research journey at <a href="https://www.iit.it/it/people-profile/-/people/adeela-islam" target="_blank">Istituto Italiano di Tecnologia (IIT)</a>, Italy.</span>
+            </li>
+          </ul>
         </div>
       </section>
 
       <section id="publications">
-        <h2 class="section-title">Selected Publications</h2>
+        <h2 class="section-heading">Selected Publications</h2>
         
-        <div class="pub-list">
+        <div class="pub-stack">
           
-          <div class="card-style pub-item" data-paper-id="eccv2026">
-            <div class="pub-thumb">
+          <article class="pub-entry" data-paper-id="eccv2026">
+            <div class="pub-media">
               <img src="./images/em3rf.png" alt="E-M3RF" class="zoom-trigger">
             </div>
-            <div class="pub-body">
-              <div class="pub-title">E-M3RF: An Equivariant Multimodal 3D Re-assembly Framework</div>
+            <div>
+              <h3 class="pub-title">E-M3RF: An Equivariant Multimodal 3D Re-assembly Framework</h3>
               <div class="pub-authors"><u>Adeela Islam</u>, Stefano Fiorini, Manuel Lecha, Theodore Tsesmelis, Stuart James, Pietro Morerio, Alessio Del Bue</div>
               <div class="pub-venue">European Conference on Computer Vision (ECCV), 2026</div>
-              <div class="pub-tags">
-                <span class="ptag">ECCV 2026</span>
+              <div class="pub-meta-row">
+                <span class="venue-tag">ECCV 2026</span>
+                <button class="action-btn abs-btn">ABS</button>
+                <button class="action-btn bib-btn">BIB</button>
+                <a href="https://em3rf.github.io/" target="_blank" class="action-btn">WEBSITE</a>
+                <a href="https://arxiv.org/abs/2511.21422" target="_blank" class="action-btn">PDF</a>
+                <a href="https://github.com/em3rf/e-m3rf" target="_blank" class="action-btn">CODE</a>
               </div>
-              <div class="pub-btns">
-                <button class="pbtn abs-btn">ABS</button>
-                <button class="pbtn bib-btn">BIB</button>
-                <a href="https://em3rf.github.io/" target="_blank" class="pbtn">WEBSITE</a>
-                <a href="https://arxiv.org/abs/2511.21422" target="_blank" class="pbtn">PDF</a>
-                <a href="https://github.com/em3rf/e-m3rf" target="_blank" class="pbtn">CODE</a>
-              </div>
-              <div class="pub-expand" id="eccv2026-abs-box">
-                <div class="expand-label">Abstract</div>
-                <p>E-M3RF is an equivariant multimodal framework for assembling fragmented 3D objects from geometric, visual, and textual cues, leveraging SE(3) structure to reduce the search space and achieve state-of-the-art robustness under noise and partial observations.</p>
+              <div class="abs-drawer">
+                E-M3RF is an equivariant multimodal framework for assembling fragmented 3D objects from geometric, visual, and textual cues, leveraging SE(3) structure to reduce the search space and achieve state-of-the-art robustness under noise and partial observations.
               </div>
             </div>
-          </div>
+          </article>
 
-          <div class="card-style pub-item" data-paper-id="iccv2025">
-            <div class="pub-thumb">
+          <article class="pub-entry" data-paper-id="iccv2025">
+            <div class="pub-media">
               <img src="./images/reassemblenet.png" alt="ReassembleNet" class="zoom-trigger">
             </div>
-            <div class="pub-body">
-              <div class="pub-title">ReassembleNet: Learnable Keypoints and Diffusion for 2D Fresco Reconstruction</div>
+            <div>
+              <h3 class="pub-title">ReassembleNet: Learnable Keypoints and Diffusion for 2D Fresco Reconstruction</h3>
               <div class="pub-authors"><u>Adeela Islam</u>, Stefano Fiorini, Stuart James, Pietro Morerio, Alessio Del Bue</div>
               <div class="pub-venue">International Conference on Computer Vision (ICCV), 2025</div>
-              <div class="pub-tags">
-                <span class="ptag">ICCV 2025</span>
+              <div class="pub-meta-row">
+                <span class="venue-tag">ICCV 2025</span>
+                <button class="action-btn abs-btn">ABS</button>
+                <button class="action-btn bib-btn">BIB</button>
+                <a href="https://adeeislam.github.io/reassemblenet.github.io/" target="_blank" class="action-btn">WEBSITE</a>
+                <a href="https://arxiv.org/pdf/2505.21117" target="_blank" class="action-btn">PDF</a>
+                <a href="https://github.com/adeeislam/ReassembleNet" target="_blank" class="action-btn">CODE</a>
+                <a href="https://www.youtube.com/watch?v=cmmKuJalGWs&feature=youtu.be" target="_blank" class="action-btn">VIDEO</a>
               </div>
-              <div class="pub-btns">
-                <button class="pbtn abs-btn">ABS</button>
-                <button class="pbtn bib-btn">BIB</button>
-                <a href="https://adeeislam.github.io/reassemblenet.github.io/" target="_blank" class="pbtn">WEBSITE</a>
-                <a href="https://arxiv.org/pdf/2505.21117" target="_blank" class="pbtn">PDF</a>
-                <a href="https://github.com/adeeislam/ReassembleNet" target="_blank" class="pbtn">CODE</a>
-                <a href="https://www.youtube.com/watch?v=cmmKuJalGWs&feature=youtu.be" target="_blank" class="pbtn">VIDEO</a>
-              </div>
-              <div class="pub-expand" id="iccv2025-abs-box">
-                <div class="expand-label">Abstract</div>
-                <p>ReassembleNet is a scalable, multimodal deep learning framework for reconstructing complex fragmented structures, combining learned contour keypoints with diffusion-based pose estimation to achieve substantially more accurate rotation and translation recovery.</p>
+              <div class="abs-drawer">
+                ReassembleNet is a scalable, multimodal deep learning framework for reconstructing complex fragmented structures, combining learned contour keypoints with diffusion-based pose estimation to achieve substantially more accurate rotation and translation recovery.
               </div>
             </div>
-          </div>
+          </article>
 
-          <div class="card-style pub-item" data-paper-id="repair2024">
-            <div class="pub-thumb">
+          <article class="pub-entry" data-paper-id="repair2024">
+            <div class="pub-media">
               <img src="./images/repair.png" alt="RePAIR Dataset" class="zoom-trigger">
             </div>
-            <div class="pub-body">
-              <div class="pub-title">Re-assembling the past: The RePAIR dataset and benchmark for real world 2D and 3D puzzle solving</div>
+            <div>
+              <h3 class="pub-title">Re-assembling the past: The RePAIR dataset and benchmark for real world 2D and 3D puzzle solving</h3>
               <div class="pub-authors">Theodore Tsesmelis, Luca Palmieri, Marina Khoroshiltseva, <u>Adeela Islam</u>, et al.</div>
               <div class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2024</div>
-              <div class="pub-tags">
-                <span class="ptag">NeurIPS 2024</span>
-                <span class="ptag">Dataset &amp; Benchmark</span>
+              <div class="pub-meta-row">
+                <span class="venue-tag">NeurIPS 2024</span>
+                <span class="venue-tag">Dataset &amp; Benchmark</span>
+                <button class="action-btn abs-btn">ABS</button>
+                <button class="action-btn bib-btn">BIB</button>
+                <a href="https://repairproject.github.io/RePAIR_dataset/" target="_blank" class="action-btn">WEBSITE</a>
+                <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3507ec8d7d6895eb9feb87a2098abe11-Paper-Datasets_and_Benchmarks_Track.pdf" target="_blank" class="action-btn">PDF</a>
+                <a href="https://github.com/RePAIRProject" target="_blank" class="action-btn">CODE</a>
+                <a href="https://neurips.cc/virtual/2024/poster/97584" target="_blank" class="action-btn">VIDEO</a>
               </div>
-              <div class="pub-btns">
-                <button class="pbtn abs-btn">ABS</button>
-                <button class="pbtn bib-btn">BIB</button>
-                <a href="https://repairproject.github.io/RePAIR_dataset/" target="_blank" class="pbtn">WEBSITE</a>
-                <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3507ec8d7d6895eb9feb87a2098abe11-Paper-Datasets_and_Benchmarks_Track.pdf" target="_blank" class="pbtn">PDF</a>
-                <a href="https://github.com/RePAIRProject" target="_blank" class="pbtn">CODE</a>
-                <a href="https://neurips.cc/virtual/2024/poster/97584" target="_blank" class="pbtn">VIDEO</a>
-              </div>
-              <div class="pub-expand" id="repair2024-abs-box">
-                <div class="expand-label">Abstract</div>
-                <p>This paper proposes the RePAIR dataset that represents a challenging benchmark to test modern computational and data-driven methods for puzzle-solving and reassembly tasks, focusing on complex real-world 2D and 3D application contexts.</p>
+              <div class="abs-drawer">
+                This paper proposes the RePAIR dataset that represents a challenging benchmark to test modern computational and data-driven methods for puzzle-solving and reassembly tasks, focusing on complex real-world 2D and 3D application contexts.
               </div>
             </div>
-          </div>
+          </article>
 
-          <div class="card-style pub-item" data-paper-id="ijdar2023">
-            <div class="pub-thumb">
+          <article class="pub-entry" data-paper-id="ijdar2023">
+            <div class="pub-media">
               <img src="./images/ijdar2023.png" alt="Line extraction in handwritten documents" class="zoom-trigger">
             </div>
-            <div class="pub-body">
-              <div class="pub-title">Line extraction in handwritten documents via instance segmentation</div>
+            <div>
+              <h3 class="pub-title">Line extraction in handwritten documents via instance segmentation</h3>
               <div class="pub-authors"><u>Adeela Islam</u>, Tayaba Anjum, Nazar Khan</div>
               <div class="pub-venue">International Journal on Document Analysis and Recognition (IJDAR), 2023</div>
-              <div class="pub-tags">
-                <span class="ptag">IJDAR</span>
-                <span class="ptag">ICDAR 2023</span>
+              <div class="pub-meta-row">
+                <span class="venue-tag">IJDAR</span>
+                <span class="venue-tag">ICDAR 2023</span>
+                <button class="action-btn abs-btn">ABS</button>
+                <button class="action-btn bib-btn">BIB</button>
+                <a href="https://link.springer.com/article/10.1007/s10032-023-00438-7" target="_blank" class="action-btn">HTML</a>
+                <a href="https://link.springer.com/content/pdf/10.1007/s10032-023-00438-7.pdf" target="_blank" class="action-btn">PDF</a>
+                <a href="https://github.com/AdeelaIslam/HLExt-via-IS" target="_blank" class="action-btn">CODE</a>
               </div>
-              <div class="pub-btns">
-                <button class="pbtn abs-btn">ABS</button>
-                <button class="pbtn bib-btn">BIB</button>
-                <a href="https://link.springer.com/article/10.1007/s10032-023-00438-7" target="_blank" class="pbtn">HTML</a>
-                <a href="https://link.springer.com/content/pdf/10.1007/s10032-023-00438-7.pdf" target="_blank" class="pbtn">PDF</a>
-                <a href="https://github.com/AdeelaIslam/HLExt-via-IS" target="_blank" class="pbtn">CODE</a>
-              </div>
-              <div class="pub-expand" id="ijdar2023-abs-box">
-                <div class="expand-label">Abstract</div>
-                <p>A deep learning–based text-line segmentation method that robustly extracts handwritten text lines across diverse scripts, layouts, orientations, and document styles without dataset-specific processing.</p>
+              <div class="abs-drawer">
+                A deep learning–based text-line segmentation method that robustly extracts handwritten text lines across diverse scripts, layouts, orientations, and document styles without dataset-specific processing.
               </div>
             </div>
-          </div>
+          </article>
 
         </div>
       </section>
@@ -1021,42 +859,43 @@
   </div>
 
   <!-- BibTeX Modal -->
-  <div class="popup-modal" id="popupModal">
-    <div class="popup-content">
-      <div class="popup-header">
-        <span class="popup-title">BibTeX Citation</span>
-        <button class="popup-close" id="popupClose">&times;</button>
+  <div class="modal-backdrop" id="popupModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span>BibTeX</span>
+        <button class="modal-close" id="popupClose">&times;</button>
       </div>
-      <div class="popup-body" id="popupBody"></div>
-      <div class="popup-footer">
-        <button class="copy-btn" id="modalCopyBtn">Copy BibTeX</button>
+      <div class="modal-body" id="popupBody"></div>
+      <div class="modal-foot">
+        <button class="copy-bib-btn" id="modalCopyBtn">Copy BibTeX</button>
       </div>
     </div>
   </div>
 
   <!-- Image Zoom Modal -->
-  <div class="image-modal" id="imageModal">
-    <img id="modalImg" src="" alt="Enlarged thumbnail">
+  <div class="zoom-backdrop" id="imageModal">
+    <img id="modalImg" src="" alt="Enlarged figure">
   </div>
 
   <footer>
-    <div class="footer-content">
-      <div>&copy; 2026 Adeela Islam. All rights reserved.</div>
-      <div class="visitor-badge" title="Total Page Visits">
-        <span class="visitor-dot"></span>
-        <span>Visitors: <strong id="visitorCount">...</strong></span>
+    <div class="footer-inner">
+      <div>&copy; 2026 Adeela Islam</div>
+      <div class="visitor-stats">
+        <span>Total visits: <strong id="totalVisits">—</strong></span>
+        <span class="stat-sep">/</span>
+        <span>Today: <strong id="todayVisits">—</strong></span>
       </div>
     </div>
   </footer>
 
-  <button id="backToTop" title="Go to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <button id="backToTop" title="Back to top">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 19V5M5 12l7-7 7 7"/>
     </svg>
   </button>
 
   <script>
-    // 1. Theme Switcher (with LocalStorage & OS Preference)
+    // 1. Theme Switcher
     const themeToggle = document.getElementById('themeToggle');
     const sunIcon = document.getElementById('sunIcon');
     const moonIcon = document.getElementById('moonIcon');
@@ -1065,46 +904,52 @@
     function applyTheme(theme) {
       htmlEl.setAttribute('data-theme', theme);
       localStorage.setItem('theme', theme);
-      if (theme === 'dark') {
-        sunIcon.style.display = 'block';
-        moonIcon.style.display = 'none';
-      } else {
-        sunIcon.style.display = 'none';
-        moonIcon.style.display = 'block';
-      }
+      sunIcon.style.display = theme === 'dark' ? 'block' : 'none';
+      moonIcon.style.display = theme === 'dark' ? 'none' : 'block';
     }
 
-    const savedTheme = localStorage.getItem('theme') ||
+    const initialTheme = localStorage.getItem('theme') ||
       (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    applyTheme(savedTheme);
+    applyTheme(initialTheme);
 
     themeToggle.addEventListener('click', () => {
-      const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      applyTheme(nextTheme);
+      applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
 
-    // 2. Visitor Counter (Global Counter via CounterAPI)
-    (function initVisitorCounter() {
-      const countEl = document.getElementById('visitorCount');
-      // Uses a unique namespace & key for your homepage
-      fetch('https://api.counterapi.dev/v1/adeela-islam-homepage/visits/up')
-        .then(res => res.json())
-        .then(data => {
-          if (data && typeof data.count === 'number') {
-            countEl.textContent = data.count.toLocaleString();
-          } else {
-            throw new Error('Invalid response');
-          }
+    // 2. Visitor Counter (Total & Today)
+    (function trackVisitors() {
+      const totalEl = document.getElementById('totalVisits');
+      const todayEl = document.getElementById('todayVisits');
+      const todayKey = new Date().toISOString().slice(0, 10); // YYYY-MM-DD
+
+      // Fetch Total Visits
+      fetch('https://api.counterapi.dev/v1/adeela-islam-site/total/up')
+        .then(r => r.json())
+        .then(d => {
+          totalEl.textContent = (typeof d.count === 'number') ? d.count.toLocaleString() : '1';
         })
         .catch(() => {
-          // Graceful fallback if offline or blocked by privacy extensions
-          let localVisits = parseInt(localStorage.getItem('fallback_visits') || '1024', 10) + 1;
-          localStorage.setItem('fallback_visits', localVisits);
-          countEl.textContent = localVisits.toLocaleString();
+          const localTotal = parseInt(localStorage.getItem('v_total') || '0', 10) + 1;
+          localStorage.setItem('v_total', localTotal);
+          totalEl.textContent = localTotal.toLocaleString();
+        });
+
+      // Fetch Today's Visits (auto-resets daily via YYYY-MM-DD key)
+      fetch(`https://api.counterapi.dev/v1/adeela-islam-site/day-${todayKey}/up`)
+        .then(r => r.json())
+        .then(d => {
+          todayEl.textContent = (typeof d.count === 'number') ? d.count.toLocaleString() : '1';
+        })
+        .catch(() => {
+          const storedDate = localStorage.getItem('v_date');
+          let localToday = storedDate === todayKey ? parseInt(localStorage.getItem('v_today') || '0', 10) + 1 : 1;
+          localStorage.setItem('v_date', todayKey);
+          localStorage.setItem('v_today', localToday);
+          todayEl.textContent = localToday.toLocaleString();
         });
     })();
 
-    // 3. Publication Database & Interactive Buttons
+    // 3. Publication Abstracts & BibTeX
     const paperDatabase = {
       "eccv2026": {
         bib: `@inproceedings{islam2026em3rf,\n  title={E-M3RF: An Equivariant Multimodal 3D Re-assembly Framework},\n  author={Islam, Adeela and Fiorini, Stefano and Lecha, Manuel and Tsesmelis, Theodore and James, Stuart and Morerio, Pietro and Del Bue, Alessio},\n  booktitle={European Conference on Computer Vision (ECCV)},\n  year={2026}\n}`
@@ -1121,18 +966,18 @@
     };
 
     document.addEventListener('click', function(e) {
-      const pubItem = e.target.closest('.pub-item');
-      if (!pubItem) return;
+      const pubEntry = e.target.closest('.pub-entry');
+      if (!pubEntry) return;
       
-      const paperId = pubItem.getAttribute('data-paper-id');
+      const paperId = pubEntry.getAttribute('data-paper-id');
       const paperInfo = paperDatabase[paperId];
 
       if (e.target.classList.contains('abs-btn')) {
         e.preventDefault();
-        const absBox = pubItem.querySelector('.pub-expand');
-        const isOpen = absBox.style.display === 'block';
-        pubItem.querySelectorAll('.abs-btn').forEach(btn => btn.classList.toggle('active', !isOpen));
-        absBox.style.display = isOpen ? 'none' : 'block';
+        const drawer = pubEntry.querySelector('.abs-drawer');
+        const isOpen = drawer.style.display === 'block';
+        e.target.classList.toggle('active', !isOpen);
+        drawer.style.display = isOpen ? 'none' : 'block';
       }
 
       if (e.target.classList.contains('bib-btn')) {
@@ -1142,7 +987,7 @@
       }
     });
 
-    // 4. Modals & Utilities
+    // 4. Modals & Scroll
     const popupModal = document.getElementById('popupModal');
     const popupBody = document.getElementById('popupBody');
     const popupClose = document.getElementById('popupClose');
@@ -1173,8 +1018,8 @@
 
     modalCopyBtn.addEventListener('click', function() {
       navigator.clipboard.writeText(activeBibText).then(() => {
-        modalCopyBtn.textContent = 'Copied!';
-        setTimeout(() => { modalCopyBtn.textContent = 'Copy BibTeX'; }, 2000);
+        modalCopyBtn.textContent = 'Copied';
+        setTimeout(() => { modalCopyBtn.textContent = 'Copy BibTeX'; }, 1800);
       });
     });
 
@@ -1192,15 +1037,15 @@
       imageModal.style.display = 'none';
     });
 
-    const backToTopBtn = document.getElementById("backToTop");
+    const backToTopBtn = document.getElementById('backToTop');
     window.addEventListener('scroll', () => {
-      backToTopBtn.style.display = (window.scrollY > 300) ? "flex" : "none";
+      backToTopBtn.style.display = window.scrollY > 300 ? 'flex' : 'none';
     });
-    backToTopBtn.addEventListener("click", () => {
+    backToTopBtn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    document.querySelector('.avatar').addEventListener('contextmenu', e => e.preventDefault());
+    document.querySelector('.portrait-frame img').addEventListener('contextmenu', e => e.preventDefault());
   </script>
 </body>
 </html>
