@@ -309,7 +309,7 @@
 
     .cv-row {
       display: grid;
-      grid-template-columns: 50px 1fr auto;
+      grid-template-columns: 46px 1fr auto;
       gap: 20px;
       padding: 18px 0;
       border-bottom: 1px solid var(--border);
@@ -325,10 +325,9 @@
       padding-bottom: 0;
     }
 
-    /* Uniform Cropped Logo Styling (Removes Extra Whitespace & Text Margins) */
     .inst-logo {
-      width: 50px;
-      height: 50px;
+      width: 46px;
+      height: 46px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #ffffff;
@@ -336,7 +335,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 3px;
+      padding: 5px;
       flex-shrink: 0;
     }
 
@@ -345,12 +344,6 @@
       height: 100%;
       object-fit: contain;
       display: block;
-    }
-
-    /* Trim extra whitespace on wide/padded logos */
-    .inst-logo img.logo-trim {
-      object-fit: cover;
-      transform: scale(1.18);
     }
 
     .inst-fallback {
@@ -763,7 +756,7 @@
         text-align: left;
       }
       .cv-row {
-        grid-template-columns: 46px 1fr;
+        grid-template-columns: 42px 1fr;
         gap: 14px;
       }
       .cv-meta {
@@ -934,7 +927,7 @@
 
         <div class="cv-row">
           <div class="inst-logo">
-            <img src="https://www.iit.it/o/iit-theme/images/IIT-v4-logo.png" alt="IIT" class="logo-trim" onerror="this.onerror=null; this.src='https://www.google.com/s2/favicons?domain=iit.it&sz=128';">
+            <img src="https://www.google.com/s2/favicons?domain=iit.it&sz=128" alt="IIT" onerror="this.outerHTML='<span class=\'inst-fallback\'>IIT</span>'">
           </div>
           <div class="cv-main">
             <div class="cv-role">Doctoral Researcher</div>
@@ -948,7 +941,7 @@
 
         <div class="cv-row">
           <div class="inst-logo">
-            <img src="https://www.google.com/s2/favicons?domain=mpi-inf.mpg.de&sz=128" alt="MPI" class="logo-trim" onerror="this.outerHTML='<span class=\'inst-fallback\'>MPI</span>'">
+            <img src="https://www.google.com/s2/favicons?domain=mpi-inf.mpg.de&sz=128" alt="MPI" onerror="this.outerHTML='<span class=\'inst-fallback\'>MPI</span>'">
           </div>
           <div class="cv-main">
             <div class="cv-role">Visiting Doctoral Researcher</div>
@@ -962,7 +955,7 @@
 
         <div class="cv-row">
           <div class="inst-logo">
-            <img src="https://www.unive.it/pag/fileadmin/user_upload/img/icon/logo_MyUniVE.png" alt="Ca' Foscari University of Venice" class="logo-trim" onerror="this.onerror=null; this.src='https://www.google.com/s2/favicons?domain=unive.it&sz=128';">
+            <img src="https://pbs.twimg.com/profile_images/1282593760732479488/fPv7aMjc_400x400.jpg" alt="Ca' Foscari University of Venice" onerror="this.outerHTML='<span class=\'inst-fallback\'>CF</span>'">
           </div>
           <div class="cv-main">
             <div class="cv-role">Visiting Doctoral Researcher</div>
@@ -977,7 +970,7 @@
 
         <div class="cv-row">
           <div class="inst-logo">
-            <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" class="logo-trim" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
+            <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
           </div>
           <div class="cv-main">
             <div class="cv-role">Researcher</div>
@@ -999,7 +992,7 @@
 
         <div class="cv-row">
           <div class="inst-logo">
-            <img src="https://www.eventbrite.com/organizer-profile/_next/image/?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F145019189%252F569681817355%252F1%252Foriginal.20210819-152223%3Fw%3D2000%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26rect%3D262%252C0%252C495%252C495%26s%3D921a1590096d3c2d06e4c919634a232a&w=1880&q=75" alt="University of Genoa" class="logo-trim" onerror="this.onerror=null; this.src='https://www.google.com/s2/favicons?domain=unige.it&sz=128';">
+            <img src="https://www.eventbrite.com/organizer-profile/_next/image/?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F145019189%252F569681817355%252F1%252Foriginal.20210819-152223%3Fw%3D2000%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26rect%3D262%252C0%252C495%252C495%26s%3D921a1590096d3c2d06e4c919634a232a&w=1880&q=75" alt="University of Genoa" onerror="this.outerHTML='<span class=\'inst-fallback\'>UNIGE</span>'">
           </div>
           <div class="cv-main">
             <div class="cv-role">PhD in Computational Vision, Automatic Recognition and Learning</div>
@@ -1013,7 +1006,7 @@
 
         <div class="cv-row">
           <div class="inst-logo">
-            <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" class="logo-trim" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
+            <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
           </div>
           <div class="cv-main">
             <div class="cv-role">Master of Philosophy in Computer Science</div>
@@ -1027,7 +1020,7 @@
 
         <div class="cv-row">
           <div class="inst-logo">
-            <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" class="logo-trim" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
+            <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
           </div>
           <div class="cv-main">
             <div class="cv-role">Bachelor of Science in Information Technology</div>
@@ -1218,7 +1211,6 @@
       const countryStrip = document.getElementById('countryStrip');
       const todayKey = new Date().toISOString().slice(0, 10);
 
-      // Check URL parameter (?stats=1 or ?stats=0) & persistent admin flag
       const params = new URLSearchParams(window.location.search);
       if (params.get('stats') === '1') {
         localStorage.setItem('adeela_owner_stats', 'true');
@@ -1241,7 +1233,6 @@
         return String.fromCodePoint(...[...code.toUpperCase()].map(c => 127397 + c.charCodeAt(0)));
       }
 
-      // Always record Total Visits
       fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/total/up`)
         .then(r => r.json())
         .then(d => {
@@ -1253,7 +1244,6 @@
           if (isOwner) totalEl.textContent = localTotal.toLocaleString();
         });
 
-      // Always record Today's Visits
       fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/day-${todayKey}/up`)
         .then(r => r.json())
         .then(d => {
@@ -1267,7 +1257,6 @@
           if (isOwner) todayEl.textContent = localToday.toLocaleString();
         });
 
-      // Always record Country-Wise Visits
       const trackedCountries = ['IT', 'DE', 'PK', 'US', 'GB', 'FR', 'CH', 'CN', 'IN', 'CA', 'NL', 'ES', 'JP', 'KR', 'AU'];
       let visitorCountryCode = null;
       let visitorCountryName = null;
@@ -1294,7 +1283,6 @@
         trackedCountries.unshift(visitorCountryCode);
       }
 
-      // Only query all countries if owner is viewing; otherwise just increment current visitor's country
       const countriesToFetch = isOwner ? trackedCountries : (visitorCountryCode ? [visitorCountryCode] : []);
       const countryResults = [];
 
