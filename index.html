@@ -91,7 +91,7 @@
     }
 
     .nav-inner {
-      max-width: 1340px;
+      max-width: 1120px;
       width: 92%;
       margin: 0 auto;
       height: 64px;
@@ -132,34 +132,38 @@
       background: var(--surface-subtle);
     }
 
-    /* Main Wide Layout */
-    .page-wrapper {
-      max-width: 1340px;
+    /* Unified Single-Axis Container */
+    .main-container {
+      max-width: 1120px;
       width: 92%;
-      margin: 64px auto 80px;
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 76px;
-      align-items: start;
+      margin: 56px auto 80px;
     }
 
-    /* Left Profile Column (Scrolls with page, non-static/non-sticky) */
-    .profile-rail {
+    section {
+      margin-bottom: 68px;
+    }
+
+    /* Hero Section: Round Photo + Name + Bio + Centered Links */
+    .hero-section {
+      margin-bottom: 68px;
+    }
+
+    .hero-top {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      padding-top: 6px;
+      gap: 44px;
+      margin-bottom: 28px;
     }
 
-    /* Round Portrait Photo */
     .portrait-frame {
-      width: 220px;
-      height: 220px;
+      width: 200px;
+      height: 200px;
       border-radius: 50%;
       overflow: hidden;
       border: 1px solid var(--border);
       background: var(--surface-subtle);
       position: relative;
+      flex-shrink: 0;
     }
 
     .portrait-frame img {
@@ -174,12 +178,47 @@
       pointer-events: none;
     }
 
-    /* Social & Contact Links (Below Summary) */
+    .hero-intro {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-name {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 46px;
+      font-weight: 500;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .bio-block p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+
+    .bio-block p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bio-block strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Centered Contact & Social Links */
     .social-row {
       display: flex;
-      gap: 12px;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-top: 24px;
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
     }
 
     .social-link {
@@ -201,43 +240,6 @@
       color: var(--btn-hover-text);
       border-color: var(--btn-hover-bg);
       transform: translateY(-2px);
-    }
-
-    /* Right Content Column */
-    .main-column {
-      min-width: 0;
-    }
-
-    section {
-      margin-bottom: 72px;
-    }
-
-    /* Hero Name Header */
-    .hero-name {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 46px;
-      font-weight: 500;
-      line-height: 1.1;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 24px;
-    }
-
-    .bio-block p {
-      font-size: 16px;
-      line-height: 1.8;
-      color: var(--ink-secondary);
-      margin-bottom: 16px;
-      max-width: 880px;
-    }
-
-    .bio-block p:last-child {
-      margin-bottom: 0;
-    }
-
-    .bio-block strong {
-      font-weight: 600;
-      color: var(--ink);
     }
 
     /* Section Headings */
@@ -276,7 +278,7 @@
 
     .news-row {
       display: grid;
-      grid-template-columns: 92px 1fr;
+      grid-template-columns: 96px 1fr;
       gap: 16px;
       padding: 10px 0;
       border-bottom: 1px solid var(--border);
@@ -307,7 +309,7 @@
 
     .cv-row {
       display: grid;
-      grid-template-columns: 54px 1fr auto;
+      grid-template-columns: 50px 1fr auto;
       gap: 20px;
       padding: 18px 0;
       border-bottom: 1px solid var(--border);
@@ -323,9 +325,10 @@
       padding-bottom: 0;
     }
 
+    /* Uniform Cropped Logo Styling (Removes Extra Whitespace & Text Margins) */
     .inst-logo {
-      width: 54px;
-      height: 54px;
+      width: 50px;
+      height: 50px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #ffffff;
@@ -333,7 +336,7 @@
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      padding: 5px;
+      padding: 3px;
       flex-shrink: 0;
     }
 
@@ -342,6 +345,12 @@
       height: 100%;
       object-fit: contain;
       display: block;
+    }
+
+    /* Trim extra whitespace on wide/padded logos */
+    .inst-logo img.logo-trim {
+      object-fit: cover;
+      transform: scale(1.18);
     }
 
     .inst-fallback {
@@ -626,7 +635,7 @@
       border-radius: 8px;
     }
 
-    /* Footer & Country Visitor Stats */
+    /* Footer & Private Visitor Stats */
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
@@ -634,7 +643,7 @@
     }
 
     .footer-inner {
-      max-width: 1340px;
+      max-width: 1120px;
       width: 92%;
       margin: 0 auto;
       display: flex;
@@ -645,8 +654,9 @@
       color: var(--ink-muted);
     }
 
+    /* Hidden by default from public visitors */
     .visitor-panel {
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: flex-end;
       gap: 8px;
@@ -672,12 +682,28 @@
       color: var(--border-strong);
     }
 
+    .hide-stats-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .hide-stats-btn:hover {
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
     .country-strip {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       justify-content: flex-end;
-      max-width: 620px;
+      max-width: 600px;
     }
 
     .country-chip {
@@ -724,22 +750,17 @@
     }
 
     /* Responsive */
-    @media (max-width: 940px) {
-      .page-wrapper {
-        grid-template-columns: 1fr;
-        gap: 32px;
-        margin: 40px auto 60px;
-      }
-      .profile-rail {
-        align-items: center;
+    @media (max-width: 820px) {
+      .hero-top {
+        flex-direction: column;
         text-align: center;
+        gap: 24px;
       }
       .hero-name {
-        text-align: center;
         font-size: 38px;
       }
-      .social-row {
-        justify-content: center;
+      .bio-block p {
+        text-align: left;
       }
       .cv-row {
         grid-template-columns: 46px 1fr;
@@ -798,332 +819,331 @@
     </div>
   </nav>
 
-  <div class="page-wrapper">
-    
-    <!-- Portrait Photo (Scrolls naturally with page) -->
-    <aside class="profile-rail">
-      <div class="portrait-frame">
-        <img src="images/profile.jpg" alt="Adeela Islam">
-        <div style="position:absolute; inset:0; z-index:5;"></div>
+  <main class="main-container">
+
+    <!-- About & Centered Contact Links -->
+    <section id="about" class="hero-section">
+      <div class="hero-top">
+        <div class="portrait-frame">
+          <img src="images/profile.jpg" alt="Adeela Islam">
+          <div style="position:absolute; inset:0; z-index:5;"></div>
+        </div>
+
+        <div class="hero-intro">
+          <h1 class="hero-name">Adeela Islam</h1>
+          <div class="bio-block">
+            <p>
+              I am a final-year PhD student in Computational Vision at the <strong><a href="https://www.iit.it/" target="_blank">Italian Institute of Technology (IIT)</a></strong> in Genoa, Italy, advised by <a href="https://scholar.google.com/citations?user=LUzvbGIAAAAJ&hl=en" target="_blank">Dr. Alessio Del Bue</a> and <a href="https://www.vittoriomurino.com/" target="_blank">Prof. Dr. Vittorio Murino</a>. Previously, I was a Visiting Doctoral Researcher at the <strong><a href="https://www.mpi-inf.mpg.de/" target="_blank">Max-Planck-Institut für Informatik</a></strong> in Germany, under the supervision of <a href="https://people.mpi-inf.mpg.de/~golyanik/" target="_blank">Dr. Vladislav Golyanik</a> and <a href="https://people.mpi-inf.mpg.de/~theobalt/" target="_blank">Prof. Christian Theobalt</a>.
+            </p>
+            <p>
+              My research focuses on 3D Computer Vision, Spatial Reasoning, and Generative Modeling, leveraging foundation models and multimodal representations for applications in shape correspondence, autonomous reassembly, robotic vision, and cultural heritage.
+            </p>
+            <p>
+              Prior to this, I served as a Researcher and Lecturer at the <a href="http://pu.edu.pk/" target="_blank">University of the Punjab</a>, where I worked across handwritten document analysis, language generation, and medical imaging, and received my master’s degree in Computer Science from the same institution.
+            </p>
+          </div>
+        </div>
       </div>
-    </aside>
 
-    <main class="main-column">
+      <!-- Centered Contact Links Below Summary -->
+      <div class="social-row">
+        <a href="mailto:adeela.islam@iit.it" class="social-link" title="Email">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </a>
+        <a href="https://scholar.google.com/citations?user=0br9IikAAAAJ&hl=en&oi=ao" target="_blank" class="social-link" title="Google Scholar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 14.72l5-2.45v3.72z"/>
+          </svg>
+        </a>
+        <a href="https://www.linkedin.com/in/adeela-islam-647504b6/" target="_blank" class="social-link" title="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+          </svg>
+        </a>
+        <a href="https://github.com/adeeislam" target="_blank" class="social-link" title="GitHub">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+          </svg>
+        </a>
+      </div>
+    </section>
 
-      <!-- About & Contact Links -->
-      <section id="about">
-        <h1 class="hero-name">Adeela Islam</h1>
-        <div class="bio-block">
-          <p>
-            I am a final-year PhD student in Computational Vision at the <strong><a href="https://www.iit.it/" target="_blank">Italian Institute of Technology (IIT)</a></strong> in Genoa, Italy, advised by <a href="https://scholar.google.com/citations?user=LUzvbGIAAAAJ&hl=en" target="_blank">Dr. Alessio Del Bue</a> and <a href="https://www.vittoriomurino.com/" target="_blank">Prof. Dr. Vittorio Murino</a>. Previously, I was a Visiting Doctoral Researcher at the <strong><a href="https://www.mpi-inf.mpg.de/" target="_blank">Max-Planck-Institut für Informatik</a></strong> in Germany, under the supervision of <a href="https://people.mpi-inf.mpg.de/~golyanik/" target="_blank">Dr. Vladislav Golyanik</a> and <a href="https://people.mpi-inf.mpg.de/~theobalt/" target="_blank">Prof. Christian Theobalt</a>.
-          </p>
-          <p>
-            My research focuses on 3D Computer Vision, Spatial Reasoning, and Generative Modeling, leveraging foundation models and multimodal representations for applications in shape correspondence, autonomous reassembly, robotic vision, and cultural heritage.
-          </p>
-          <p>
-            Prior to this, I served as a Researcher and Lecturer at the <a href="http://pu.edu.pk/" target="_blank">University of the Punjab</a>, where I worked across handwritten document analysis, language generation, and medical imaging, and received my master’s degree in Computer Science from the same institution.
-          </p>
+    <!-- News -->
+    <section id="news">
+      <h2 class="section-heading">News</h2>
+      <div class="news-scroll">
+        <ul class="news-list">
+          <li class="news-row">
+            <span class="news-date">Jun 2026</span>
+            <span>🎉 One paper accepted at <a href="https://eccv.ecva.net/Conferences/2026" target="_blank">ECCV 2026</a>.</span>
+          </li>
+          <li class="news-row">
+            <span class="news-date">Dec 2025</span> 
+            <span>🎉 Started as a Visiting Doctoral Researcher at the <a href="https://www.mpi-inf.mpg.de/" target="_blank">Max-Planck-Institut für Informatik</a>, Germany.</span>
+          </li>
+          <li class="news-row">
+            <span class="news-date">Nov 2025</span>
+            <span>Attended the <a href="https://www.repairproject.eu/" target="_blank">RePAIR Project</a> meeting in Pompeii, Italy.</span>
+          </li>
+          <li class="news-row">
+            <span class="news-date">Sep 2025</span>
+            <span>Attended the <a href="https://www.m2lschool.org/" target="_blank">Mediterranean Machine Learning Summer School</a> in Split, Croatia.</span>
+          </li>
+          <li class="news-row">
+            <span class="news-date">Sep 2025</span>
+            <span>Attended <a href="https://sites.google.com/view/iciap25" target="_blank">ICIAP 2025</a> in Rome, Italy.</span>
+          </li>
+          <li class="news-row">
+            <span class="news-date">Aug 2025</span>
+            <span>Attended the <a href="https://www.oxfordml.school/" target="_blank">Oxford Machine Learning School</a> in Oxford, UK.</span>
+          </li>
+          <li class="news-row">
+            <span class="news-date">Jun 2025</span>
+            <span>🎉 One paper accepted at <a href="https://iccv.thecvf.com/" target="_blank">ICCV 2025</a>.</span>
+          </li>
+          <li class="news-row">
+            <span class="news-date">Apr 2025</span>
+            <span>Attended the <a href="https://www.repairproject.eu/" target="_blank">RePAIR Project</a> meeting in Pompeii, Italy.</span>
+          </li>
+          <li class="news-row">
+            <span class="news-date">Sep 2024</span>
+            <span>🎉 One paper accepted at <a href="https://neurips.cc/Conferences/2024" target="_blank">NeurIPS 2024</a>.</span>
+          </li>
+          <li class="news-row">
+            <span class="news-date">Sep 2024</span>
+            <span>Attended <a href="https://eccv.ecva.net/" target="_blank">ECCV 2024</a> in Milan, Italy.</span>
+          </li>
+          <li class="news-row">
+            <span class="news-date">Jul 2024</span>
+            <span>Attended the <a href="https://cmp.felk.cvut.cz/summerschool2024/" target="_blank">Vision and Sports Summer School</a> in Prague, Czech Republic.</span>
+          </li>
+          <li class="news-row">
+            <span class="news-date">Nov 2023</span>
+            <span>🎉 Began my PhD research journey at <a href="https://www.iit.it/it/people-profile/-/people/adeela-islam" target="_blank">Istituto Italiano di Tecnologia (IIT)</a>, Italy.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Research Experience -->
+    <section id="experience">
+      <h2 class="section-heading">Research Experience</h2>
+      <div class="cv-list">
+
+        <div class="cv-row">
+          <div class="inst-logo">
+            <img src="https://www.iit.it/o/iit-theme/images/IIT-v4-logo.png" alt="IIT" class="logo-trim" onerror="this.onerror=null; this.src='https://www.google.com/s2/favicons?domain=iit.it&sz=128';">
+          </div>
+          <div class="cv-main">
+            <div class="cv-role">Doctoral Researcher</div>
+            <div class="cv-org"><a href="https://www.iit.it/" target="_blank">Italian Institute of Technology</a></div>
+          </div>
+          <div class="cv-meta">
+            <div class="cv-period">Nov 2023 – Present</div>
+            <div class="cv-loc">Genoa, Italy</div>
+          </div>
         </div>
 
-        <div class="social-row">
-          <a href="mailto:adeela.islam@iit.it" class="social-link" title="Email">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M20 4H4C2.9 4 2.01 4.9 2.01 6L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-            </svg>
-          </a>
-          <a href="https://scholar.google.com/citations?user=0br9IikAAAAJ&hl=en&oi=ao" target="_blank" class="social-link" title="Google Scholar">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 14.72l5-2.45v3.72z"/>
-            </svg>
-          </a>
-          <a href="https://www.linkedin.com/in/adeela-islam-647504b6/" target="_blank" class="social-link" title="LinkedIn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-            </svg>
-          </a>
-          <a href="https://github.com/adeeislam" target="_blank" class="social-link" title="GitHub">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-            </svg>
-          </a>
+        <div class="cv-row">
+          <div class="inst-logo">
+            <img src="https://www.google.com/s2/favicons?domain=mpi-inf.mpg.de&sz=128" alt="MPI" class="logo-trim" onerror="this.outerHTML='<span class=\'inst-fallback\'>MPI</span>'">
+          </div>
+          <div class="cv-main">
+            <div class="cv-role">Visiting Doctoral Researcher</div>
+            <div class="cv-org"><a href="https://www.mpi-inf.mpg.de/" target="_blank">Max Planck Institute for Informatics</a></div>
+          </div>
+          <div class="cv-meta">
+            <div class="cv-period">Dec 2025 – May 2026</div>
+            <div class="cv-loc">Saarbrücken, Germany</div>
+          </div>
         </div>
-      </section>
 
-      <!-- News -->
-      <section id="news">
-        <h2 class="section-heading">News</h2>
-        <div class="news-scroll">
-          <ul class="news-list">
-            <li class="news-row">
-              <span class="news-date">Jun 2026</span>
-              <span>🎉 One paper accepted at <a href="https://eccv.ecva.net/Conferences/2026" target="_blank">ECCV 2026</a>.</span>
-            </li>
-            <li class="news-row">
-              <span class="news-date">Dec 2025</span> 
-              <span>🎉 Started as a Visiting Doctoral Researcher at the <a href="https://www.mpi-inf.mpg.de/" target="_blank">Max-Planck-Institut für Informatik</a>, Germany.</span>
-            </li>
-            <li class="news-row">
-              <span class="news-date">Nov 2025</span>
-              <span>Attended the <a href="https://www.repairproject.eu/" target="_blank">RePAIR Project</a> meeting in Pompeii, Italy.</span>
-            </li>
-            <li class="news-row">
-              <span class="news-date">Sep 2025</span>
-              <span>Attended the <a href="https://www.m2lschool.org/" target="_blank">Mediterranean Machine Learning Summer School</a> in Split, Croatia.</span>
-            </li>
-            <li class="news-row">
-              <span class="news-date">Sep 2025</span>
-              <span>Attended <a href="https://sites.google.com/view/iciap25" target="_blank">ICIAP 2025</a> in Rome, Italy.</span>
-            </li>
-            <li class="news-row">
-              <span class="news-date">Aug 2025</span>
-              <span>Attended the <a href="https://www.oxfordml.school/" target="_blank">Oxford Machine Learning School</a> in Oxford, UK.</span>
-            </li>
-            <li class="news-row">
-              <span class="news-date">Jun 2025</span>
-              <span>🎉 One paper accepted at <a href="https://iccv.thecvf.com/" target="_blank">ICCV 2025</a>.</span>
-            </li>
-            <li class="news-row">
-              <span class="news-date">Apr 2025</span>
-              <span>Attended the <a href="https://www.repairproject.eu/" target="_blank">RePAIR Project</a> meeting in Pompeii, Italy.</span>
-            </li>
-            <li class="news-row">
-              <span class="news-date">Sep 2024</span>
-              <span>🎉 One paper accepted at <a href="https://neurips.cc/Conferences/2024" target="_blank">NeurIPS 2024</a>.</span>
-            </li>
-            <li class="news-row">
-              <span class="news-date">Sep 2024</span>
-              <span>Attended <a href="https://eccv.ecva.net/" target="_blank">ECCV 2024</a> in Milan, Italy.</span>
-            </li>
-            <li class="news-row">
-              <span class="news-date">Jul 2024</span>
-              <span>Attended the <a href="https://cmp.felk.cvut.cz/summerschool2024/" target="_blank">Vision and Sports Summer School</a> in Prague, Czech Republic.</span>
-            </li>
-            <li class="news-row">
-              <span class="news-date">Nov 2023</span>
-              <span>🎉 Began my PhD research journey at <a href="https://www.iit.it/it/people-profile/-/people/adeela-islam" target="_blank">Istituto Italiano di Tecnologia (IIT)</a>, Italy.</span>
-            </li>
-          </ul>
+        <div class="cv-row">
+          <div class="inst-logo">
+            <img src="https://www.unive.it/pag/fileadmin/user_upload/img/icon/logo_MyUniVE.png" alt="Ca' Foscari University of Venice" class="logo-trim" onerror="this.onerror=null; this.src='https://www.google.com/s2/favicons?domain=unive.it&sz=128';">
+          </div>
+          <div class="cv-main">
+            <div class="cv-role">Visiting Doctoral Researcher</div>
+            <div class="cv-org"><a href="https://www.unive.it/" target="_blank">Ca' Foscari University of Venice</a></div>
+            <div class="cv-note">Supervisor: Prof. Marcello Pelillo</div>
+          </div>
+          <div class="cv-meta">
+            <div class="cv-period">Oct 2025</div>
+            <div class="cv-loc">Venice, Italy</div>
+          </div>
         </div>
-      </section>
 
-      <!-- Research Experience -->
-      <section id="experience">
-        <h2 class="section-heading">Research Experience</h2>
-        <div class="cv-list">
-
-          <div class="cv-row">
-            <div class="inst-logo">
-              <img src="https://www.iit.it/o/iit-theme/images/IIT-v4-logo-small.png" alt="IIT" onerror="this.outerHTML='<span class=\'inst-fallback\'>IIT</span>'">
-            </div>
-            <div class="cv-main">
-              <div class="cv-role">Doctoral Researcher</div>
-              <div class="cv-org"><a href="https://www.iit.it/" target="_blank">Italian Institute of Technology</a></div>
-            </div>
-            <div class="cv-meta">
-              <div class="cv-period">Nov 2023 – Present</div>
-              <div class="cv-loc">Genoa, Italy</div>
-            </div>
+        <div class="cv-row">
+          <div class="inst-logo">
+            <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" class="logo-trim" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
           </div>
-
-          <div class="cv-row">
-            <div class="inst-logo">
-              <img src="https://www.google.com/s2/favicons?domain=mpi-inf.mpg.de&sz=128" alt="MPI" onerror="this.outerHTML='<span class=\'inst-fallback\'>MPI</span>'">
-            </div>
-            <div class="cv-main">
-              <div class="cv-role">Visiting Doctoral Researcher</div>
-              <div class="cv-org"><a href="https://www.mpi-inf.mpg.de/" target="_blank">Max Planck Institute for Informatics</a></div>
-            </div>
-            <div class="cv-meta">
-              <div class="cv-period">Dec 2025 – May 2026</div>
-              <div class="cv-loc">Saarbrücken, Germany</div>
-            </div>
+          <div class="cv-main">
+            <div class="cv-role">Researcher</div>
+            <div class="cv-org"><a href="http://pu.edu.pk/" target="_blank">University of the Punjab</a></div>
           </div>
-
-          <div class="cv-row">
-            <div class="inst-logo">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Logo_Universit%C3%A0_Ca%27_Foscari_Venezia.svg" alt="Ca' Foscari University of Venice" onerror="this.outerHTML='<span class=\'inst-fallback\'>CF</span>'">
-            </div>
-            <div class="cv-main">
-              <div class="cv-role">Visiting Doctoral Researcher</div>
-              <div class="cv-org"><a href="https://www.unive.it/" target="_blank">Ca' Foscari University of Venice</a></div>
-              <div class="cv-note">Supervisor: Prof. Marcello Pelillo</div>
-            </div>
-            <div class="cv-meta">
-              <div class="cv-period">Oct 2025</div>
-              <div class="cv-loc">Venice, Italy</div>
-            </div>
+          <div class="cv-meta">
+            <div class="cv-period">Jan 2021 – Jun 2023</div>
+            <div class="cv-loc">Lahore, Pakistan</div>
           </div>
-
-          <div class="cv-row">
-            <div class="inst-logo">
-              <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
-            </div>
-            <div class="cv-main">
-              <div class="cv-role">Researcher</div>
-              <div class="cv-org"><a href="http://pu.edu.pk/" target="_blank">University of the Punjab</a></div>
-            </div>
-            <div class="cv-meta">
-              <div class="cv-period">Jan 2021 – Jun 2023</div>
-              <div class="cv-loc">Lahore, Pakistan</div>
-            </div>
-          </div>
-
         </div>
-      </section>
 
-      <!-- Education -->
-      <section id="education">
-        <h2 class="section-heading">Education</h2>
-        <div class="cv-list">
+      </div>
+    </section>
 
-          <div class="cv-row">
-            <div class="inst-logo">
-              <img src="https://id.unige.it/sites/id.unige.it/files/2022-02/logo-colore.png?itok=WQlW_KLU" alt="University of Genoa" onerror="this.outerHTML='<span class=\'inst-fallback\'>UNIGE</span>'">
-            </div>
-            <div class="cv-main">
-              <div class="cv-role">PhD in Computational Vision, Automatic Recognition and Learning</div>
-              <div class="cv-org"><a href="https://unige.it/" target="_blank">University of Genoa</a></div>
-            </div>
-            <div class="cv-meta">
-              <div class="cv-period">Nov 2023 – Present</div>
-              <div class="cv-loc">Genoa, Italy</div>
-            </div>
+    <!-- Education -->
+    <section id="education">
+      <h2 class="section-heading">Education</h2>
+      <div class="cv-list">
+
+        <div class="cv-row">
+          <div class="inst-logo">
+            <img src="https://www.eventbrite.com/organizer-profile/_next/image/?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F145019189%252F569681817355%252F1%252Foriginal.20210819-152223%3Fw%3D2000%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26rect%3D262%252C0%252C495%252C495%26s%3D921a1590096d3c2d06e4c919634a232a&w=1880&q=75" alt="University of Genoa" class="logo-trim" onerror="this.onerror=null; this.src='https://www.google.com/s2/favicons?domain=unige.it&sz=128';">
           </div>
-
-          <div class="cv-row">
-            <div class="inst-logo">
-              <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
-            </div>
-            <div class="cv-main">
-              <div class="cv-role">Master of Philosophy in Computer Science</div>
-              <div class="cv-org"><a href="http://pu.edu.pk/" target="_blank">University of the Punjab</a></div>
-            </div>
-            <div class="cv-meta">
-              <div class="cv-period">Oct 2018 – Nov 2020</div>
-              <div class="cv-loc">Lahore, Pakistan</div>
-            </div>
+          <div class="cv-main">
+            <div class="cv-role">PhD in Computational Vision, Automatic Recognition and Learning</div>
+            <div class="cv-org"><a href="https://unige.it/" target="_blank">University of Genoa</a></div>
           </div>
-
-          <div class="cv-row">
-            <div class="inst-logo">
-              <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
-            </div>
-            <div class="cv-main">
-              <div class="cv-role">Bachelor of Science in Information Technology</div>
-              <div class="cv-org"><a href="http://pu.edu.pk/" target="_blank">University of the Punjab</a></div>
-            </div>
-            <div class="cv-meta">
-              <div class="cv-period">Oct 2014 – Jul 2018</div>
-              <div class="cv-loc">Lahore, Pakistan</div>
-            </div>
+          <div class="cv-meta">
+            <div class="cv-period">Nov 2023 – Present</div>
+            <div class="cv-loc">Genoa, Italy</div>
           </div>
-
         </div>
-      </section>
 
-      <!-- Publications -->
-      <section id="publications">
-        <h2 class="section-heading">Selected Publications</h2>
+        <div class="cv-row">
+          <div class="inst-logo">
+            <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" class="logo-trim" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
+          </div>
+          <div class="cv-main">
+            <div class="cv-role">Master of Philosophy in Computer Science</div>
+            <div class="cv-org"><a href="http://pu.edu.pk/" target="_blank">University of the Punjab</a></div>
+          </div>
+          <div class="cv-meta">
+            <div class="cv-period">Oct 2018 – Nov 2020</div>
+            <div class="cv-loc">Lahore, Pakistan</div>
+          </div>
+        </div>
+
+        <div class="cv-row">
+          <div class="inst-logo">
+            <img src="https://www.google.com/s2/favicons?domain=pu.edu.pk&sz=128" alt="University of the Punjab" class="logo-trim" onerror="this.outerHTML='<span class=\'inst-fallback\'>PU</span>'">
+          </div>
+          <div class="cv-main">
+            <div class="cv-role">Bachelor of Science in Information Technology</div>
+            <div class="cv-org"><a href="http://pu.edu.pk/" target="_blank">University of the Punjab</a></div>
+          </div>
+          <div class="cv-meta">
+            <div class="cv-period">Oct 2014 – Jul 2018</div>
+            <div class="cv-loc">Lahore, Pakistan</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications">
+      <h2 class="section-heading">Selected Publications</h2>
+      
+      <div class="pub-stack">
         
-        <div class="pub-stack">
-          
-          <article class="pub-entry" data-paper-id="eccv2026">
-            <div class="pub-media">
-              <img src="./images/em3rf.png" alt="E-M3RF" class="zoom-trigger">
+        <article class="pub-entry" data-paper-id="eccv2026">
+          <div class="pub-media">
+            <img src="./images/em3rf.png" alt="E-M3RF" class="zoom-trigger">
+          </div>
+          <div>
+            <h3 class="pub-title">E-M3RF: An Equivariant Multimodal 3D Re-assembly Framework</h3>
+            <div class="pub-authors"><u>Adeela Islam</u>, Stefano Fiorini, Manuel Lecha, Theodore Tsesmelis, Stuart James, Pietro Morerio, Alessio Del Bue</div>
+            <div class="pub-venue">European Conference on Computer Vision (ECCV), 2026</div>
+            <div class="pub-meta-row">
+              <span class="venue-tag">ECCV 2026</span>
+              <button class="action-btn abs-btn">ABS</button>
+              <button class="action-btn bib-btn">BIB</button>
+              <a href="https://em3rf.github.io/" target="_blank" class="action-btn">WEBSITE</a>
+              <a href="https://arxiv.org/abs/2511.21422" target="_blank" class="action-btn">PDF</a>
+              <a href="https://github.com/em3rf/e-m3rf" target="_blank" class="action-btn">CODE</a>
             </div>
-            <div>
-              <h3 class="pub-title">E-M3RF: An Equivariant Multimodal 3D Re-assembly Framework</h3>
-              <div class="pub-authors"><u>Adeela Islam</u>, Stefano Fiorini, Manuel Lecha, Theodore Tsesmelis, Stuart James, Pietro Morerio, Alessio Del Bue</div>
-              <div class="pub-venue">European Conference on Computer Vision (ECCV), 2026</div>
-              <div class="pub-meta-row">
-                <span class="venue-tag">ECCV 2026</span>
-                <button class="action-btn abs-btn">ABS</button>
-                <button class="action-btn bib-btn">BIB</button>
-                <a href="https://em3rf.github.io/" target="_blank" class="action-btn">WEBSITE</a>
-                <a href="https://arxiv.org/abs/2511.21422" target="_blank" class="action-btn">PDF</a>
-                <a href="https://github.com/em3rf/e-m3rf" target="_blank" class="action-btn">CODE</a>
-              </div>
-              <div class="abs-drawer">
-                E-M3RF is an equivariant multimodal framework for assembling fragmented 3D objects from geometric, visual, and textual cues, leveraging SE(3) structure to reduce the search space and achieve state-of-the-art robustness under noise and partial observations.
-              </div>
+            <div class="abs-drawer">
+              E-M3RF is an equivariant multimodal framework for assembling fragmented 3D objects from geometric, visual, and textual cues, leveraging SE(3) structure to reduce the search space and achieve state-of-the-art robustness under noise and partial observations.
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="pub-entry" data-paper-id="iccv2025">
-            <div class="pub-media">
-              <img src="./images/reassemblenet.png" alt="ReassembleNet" class="zoom-trigger">
+        <article class="pub-entry" data-paper-id="iccv2025">
+          <div class="pub-media">
+            <img src="./images/reassemblenet.png" alt="ReassembleNet" class="zoom-trigger">
+          </div>
+          <div>
+            <h3 class="pub-title">ReassembleNet: Learnable Keypoints and Diffusion for 2D Fresco Reconstruction</h3>
+            <div class="pub-authors"><u>Adeela Islam</u>, Stefano Fiorini, Stuart James, Pietro Morerio, Alessio Del Bue</div>
+            <div class="pub-venue">International Conference on Computer Vision (ICCV), 2025</div>
+            <div class="pub-meta-row">
+              <span class="venue-tag">ICCV 2025</span>
+              <button class="action-btn abs-btn">ABS</button>
+              <button class="action-btn bib-btn">BIB</button>
+              <a href="https://adeeislam.github.io/reassemblenet.github.io/" target="_blank" class="action-btn">WEBSITE</a>
+              <a href="https://arxiv.org/pdf/2505.21117" target="_blank" class="action-btn">PDF</a>
+              <a href="https://github.com/adeeislam/ReassembleNet" target="_blank" class="action-btn">CODE</a>
+              <a href="https://www.youtube.com/watch?v=cmmKuJalGWs&feature=youtu.be" target="_blank" class="action-btn">VIDEO</a>
             </div>
-            <div>
-              <h3 class="pub-title">ReassembleNet: Learnable Keypoints and Diffusion for 2D Fresco Reconstruction</h3>
-              <div class="pub-authors"><u>Adeela Islam</u>, Stefano Fiorini, Stuart James, Pietro Morerio, Alessio Del Bue</div>
-              <div class="pub-venue">International Conference on Computer Vision (ICCV), 2025</div>
-              <div class="pub-meta-row">
-                <span class="venue-tag">ICCV 2025</span>
-                <button class="action-btn abs-btn">ABS</button>
-                <button class="action-btn bib-btn">BIB</button>
-                <a href="https://adeeislam.github.io/reassemblenet.github.io/" target="_blank" class="action-btn">WEBSITE</a>
-                <a href="https://arxiv.org/pdf/2505.21117" target="_blank" class="action-btn">PDF</a>
-                <a href="https://github.com/adeeislam/ReassembleNet" target="_blank" class="action-btn">CODE</a>
-                <a href="https://www.youtube.com/watch?v=cmmKuJalGWs&feature=youtu.be" target="_blank" class="action-btn">VIDEO</a>
-              </div>
-              <div class="abs-drawer">
-                ReassembleNet is a scalable, multimodal deep learning framework for reconstructing complex fragmented structures, combining learned contour keypoints with diffusion-based pose estimation to achieve substantially more accurate rotation and translation recovery.
-              </div>
+            <div class="abs-drawer">
+              ReassembleNet is a scalable, multimodal deep learning framework for reconstructing complex fragmented structures, combining learned contour keypoints with diffusion-based pose estimation to achieve substantially more accurate rotation and translation recovery.
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="pub-entry" data-paper-id="repair2024">
-            <div class="pub-media">
-              <img src="./images/repair.png" alt="RePAIR Dataset" class="zoom-trigger">
+        <article class="pub-entry" data-paper-id="repair2024">
+          <div class="pub-media">
+            <img src="./images/repair.png" alt="RePAIR Dataset" class="zoom-trigger">
+          </div>
+          <div>
+            <h3 class="pub-title">Re-assembling the past: The RePAIR dataset and benchmark for real world 2D and 3D puzzle solving</h3>
+            <div class="pub-authors">Theodore Tsesmelis, Luca Palmieri, Marina Khoroshiltseva, <u>Adeela Islam</u>, et al.</div>
+            <div class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2024</div>
+            <div class="pub-meta-row">
+              <span class="venue-tag">NeurIPS 2024</span>
+              <span class="venue-tag">Dataset &amp; Benchmark</span>
+              <button class="action-btn abs-btn">ABS</button>
+              <button class="action-btn bib-btn">BIB</button>
+              <a href="https://repairproject.github.io/RePAIR_dataset/" target="_blank" class="action-btn">WEBSITE</a>
+              <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3507ec8d7d6895eb9feb87a2098abe11-Paper-Datasets_and_Benchmarks_Track.pdf" target="_blank" class="action-btn">PDF</a>
+              <a href="https://github.com/RePAIRProject" target="_blank" class="action-btn">CODE</a>
+              <a href="https://neurips.cc/virtual/2024/poster/97584" target="_blank" class="action-btn">VIDEO</a>
             </div>
-            <div>
-              <h3 class="pub-title">Re-assembling the past: The RePAIR dataset and benchmark for real world 2D and 3D puzzle solving</h3>
-              <div class="pub-authors">Theodore Tsesmelis, Luca Palmieri, Marina Khoroshiltseva, <u>Adeela Islam</u>, et al.</div>
-              <div class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2024</div>
-              <div class="pub-meta-row">
-                <span class="venue-tag">NeurIPS 2024</span>
-                <span class="venue-tag">Dataset &amp; Benchmark</span>
-                <button class="action-btn abs-btn">ABS</button>
-                <button class="action-btn bib-btn">BIB</button>
-                <a href="https://repairproject.github.io/RePAIR_dataset/" target="_blank" class="action-btn">WEBSITE</a>
-                <a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/3507ec8d7d6895eb9feb87a2098abe11-Paper-Datasets_and_Benchmarks_Track.pdf" target="_blank" class="action-btn">PDF</a>
-                <a href="https://github.com/RePAIRProject" target="_blank" class="action-btn">CODE</a>
-                <a href="https://neurips.cc/virtual/2024/poster/97584" target="_blank" class="action-btn">VIDEO</a>
-              </div>
-              <div class="abs-drawer">
-                This paper proposes the RePAIR dataset that represents a challenging benchmark to test modern computational and data-driven methods for puzzle-solving and reassembly tasks, focusing on complex real-world 2D and 3D application contexts.
-              </div>
+            <div class="abs-drawer">
+              This paper proposes the RePAIR dataset that represents a challenging benchmark to test modern computational and data-driven methods for puzzle-solving and reassembly tasks, focusing on complex real-world 2D and 3D application contexts.
             </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="pub-entry" data-paper-id="ijdar2023">
-            <div class="pub-media">
-              <img src="./images/ijdar2023.png" alt="Line extraction in handwritten documents" class="zoom-trigger">
+        <article class="pub-entry" data-paper-id="ijdar2023">
+          <div class="pub-media">
+            <img src="./images/ijdar2023.png" alt="Line extraction in handwritten documents" class="zoom-trigger">
+          </div>
+          <div>
+            <h3 class="pub-title">Line extraction in handwritten documents via instance segmentation</h3>
+            <div class="pub-authors"><u>Adeela Islam</u>, Tayaba Anjum, Nazar Khan</div>
+            <div class="pub-venue">International Journal on Document Analysis and Recognition (IJDAR), 2023</div>
+            <div class="pub-meta-row">
+              <span class="venue-tag">IJDAR</span>
+              <span class="venue-tag">ICDAR 2023</span>
+              <button class="action-btn abs-btn">ABS</button>
+              <button class="action-btn bib-btn">BIB</button>
+              <a href="https://link.springer.com/article/10.1007/s10032-023-00438-7" target="_blank" class="action-btn">HTML</a>
+              <a href="https://link.springer.com/content/pdf/10.1007/s10032-023-00438-7.pdf" target="_blank" class="action-btn">PDF</a>
+              <a href="https://github.com/AdeelaIslam/HLExt-via-IS" target="_blank" class="action-btn">CODE</a>
             </div>
-            <div>
-              <h3 class="pub-title">Line extraction in handwritten documents via instance segmentation</h3>
-              <div class="pub-authors"><u>Adeela Islam</u>, Tayaba Anjum, Nazar Khan</div>
-              <div class="pub-venue">International Journal on Document Analysis and Recognition (IJDAR), 2023</div>
-              <div class="pub-meta-row">
-                <span class="venue-tag">IJDAR</span>
-                <span class="venue-tag">ICDAR 2023</span>
-                <button class="action-btn abs-btn">ABS</button>
-                <button class="action-btn bib-btn">BIB</button>
-                <a href="https://link.springer.com/article/10.1007/s10032-023-00438-7" target="_blank" class="action-btn">HTML</a>
-                <a href="https://link.springer.com/content/pdf/10.1007/s10032-023-00438-7.pdf" target="_blank" class="action-btn">PDF</a>
-                <a href="https://github.com/AdeelaIslam/HLExt-via-IS" target="_blank" class="action-btn">CODE</a>
-              </div>
-              <div class="abs-drawer">
-                A deep learning–based text-line segmentation method that robustly extracts handwritten text lines across diverse scripts, layouts, orientations, and document styles without dataset-specific processing.
-              </div>
+            <div class="abs-drawer">
+              A deep learning–based text-line segmentation method that robustly extracts handwritten text lines across diverse scripts, layouts, orientations, and document styles without dataset-specific processing.
             </div>
-          </article>
+          </div>
+        </article>
 
-        </div>
-      </section>
+      </div>
+    </section>
 
-    </main>
-  </div>
+  </main>
 
   <!-- BibTeX Modal -->
   <div class="modal-backdrop" id="popupModal">
@@ -1147,11 +1167,13 @@
   <footer>
     <div class="footer-inner">
       <div>&copy; 2026 Adeela Islam</div>
-      <div class="visitor-panel">
+      <!-- Private Owner-Only Visitor Panel (Unlock with ?stats=1) -->
+      <div class="visitor-panel" id="visitorPanel">
         <div class="visitor-stats">
           <span>Total visits: <strong id="totalVisits">—</strong></span>
           <span class="stat-sep">/</span>
           <span>Today: <strong id="todayVisits">—</strong></span>
+          <button class="hide-stats-btn" id="hideStatsBtn" title="Hide stats from this browser">Hide</button>
         </div>
         <div class="country-strip" id="countryStrip"></div>
       </div>
@@ -1186,46 +1208,66 @@
       applyTheme(htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
     });
 
-    // 2. Visitor Counter (Total, Today & Country-Wise)
+    // 2. Private Visitor Counter (Tracks all visits, displays ONLY to you via ?stats=1)
     (async function trackVisitors() {
       const NAMESPACE = 'adeela-islam-academic';
+      const visitorPanel = document.getElementById('visitorPanel');
+      const hideStatsBtn = document.getElementById('hideStatsBtn');
       const totalEl = document.getElementById('totalVisits');
       const todayEl = document.getElementById('todayVisits');
       const countryStrip = document.getElementById('countryStrip');
       const todayKey = new Date().toISOString().slice(0, 10);
+
+      // Check URL parameter (?stats=1 or ?stats=0) & persistent admin flag
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('stats') === '1') {
+        localStorage.setItem('adeela_owner_stats', 'true');
+      } else if (params.get('stats') === '0') {
+        localStorage.removeItem('adeela_owner_stats');
+      }
+
+      const isOwner = localStorage.getItem('adeela_owner_stats') === 'true';
+      if (isOwner) {
+        visitorPanel.style.display = 'flex';
+      }
+
+      hideStatsBtn.addEventListener('click', () => {
+        localStorage.removeItem('adeela_owner_stats');
+        visitorPanel.style.display = 'none';
+      });
 
       function codeToFlag(code) {
         if (!code || code.length !== 2) return '🌐';
         return String.fromCodePoint(...[...code.toUpperCase()].map(c => 127397 + c.charCodeAt(0)));
       }
 
-      // Total Visits
+      // Always record Total Visits
       fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/total/up`)
         .then(r => r.json())
         .then(d => {
-          totalEl.textContent = (typeof d.count === 'number') ? d.count.toLocaleString() : '1';
+          if (isOwner) totalEl.textContent = (typeof d.count === 'number') ? d.count.toLocaleString() : '1';
         })
         .catch(() => {
           const localTotal = parseInt(localStorage.getItem('v_total') || '0', 10) + 1;
           localStorage.setItem('v_total', localTotal);
-          totalEl.textContent = localTotal.toLocaleString();
+          if (isOwner) totalEl.textContent = localTotal.toLocaleString();
         });
 
-      // Today's Visits
+      // Always record Today's Visits
       fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/day-${todayKey}/up`)
         .then(r => r.json())
         .then(d => {
-          todayEl.textContent = (typeof d.count === 'number') ? d.count.toLocaleString() : '1';
+          if (isOwner) todayEl.textContent = (typeof d.count === 'number') ? d.count.toLocaleString() : '1';
         })
         .catch(() => {
           const storedDate = localStorage.getItem('v_date');
           const localToday = storedDate === todayKey ? parseInt(localStorage.getItem('v_today') || '0', 10) + 1 : 1;
           localStorage.setItem('v_date', todayKey);
           localStorage.setItem('v_today', localToday);
-          todayEl.textContent = localToday.toLocaleString();
+          if (isOwner) todayEl.textContent = localToday.toLocaleString();
         });
 
-      // Country-Wise Visits
+      // Always record Country-Wise Visits
       const trackedCountries = ['IT', 'DE', 'PK', 'US', 'GB', 'FR', 'CH', 'CN', 'IN', 'CA', 'NL', 'ES', 'JP', 'KR', 'AU'];
       let visitorCountryCode = null;
       let visitorCountryName = null;
@@ -1252,10 +1294,12 @@
         trackedCountries.unshift(visitorCountryCode);
       }
 
+      // Only query all countries if owner is viewing; otherwise just increment current visitor's country
+      const countriesToFetch = isOwner ? trackedCountries : (visitorCountryCode ? [visitorCountryCode] : []);
       const countryResults = [];
 
       await Promise.all(
-        trackedCountries.map(async (code) => {
+        countriesToFetch.map(async (code) => {
           const endpoint = (code === visitorCountryCode)
             ? `https://api.counterapi.dev/v1/${NAMESPACE}/country-${code}/up`
             : `https://api.counterapi.dev/v1/${NAMESPACE}/country-${code}`;
@@ -1270,16 +1314,15 @@
         })
       );
 
-      countryResults.sort((a, b) => b.count - a.count);
-
-      if (countryResults.length > 0) {
-        countryStrip.innerHTML = countryResults
-          .map(item => `<span class="country-chip" title="${item.code}">${codeToFlag(item.code)} ${item.code} <strong>${item.count.toLocaleString()}</strong></span>`)
-          .join('');
-      } else if (visitorCountryCode) {
-        const localCountryCount = parseInt(localStorage.getItem(`vc_${visitorCountryCode}`) || '0', 10) + 1;
-        localStorage.setItem(`vc_${visitorCountryCode}`, localCountryCount);
-        countryStrip.innerHTML = `<span class="country-chip">${codeToFlag(visitorCountryCode)} ${visitorCountryName} <strong>${localCountryCount}</strong></span>`;
+      if (isOwner) {
+        countryResults.sort((a, b) => b.count - a.count);
+        if (countryResults.length > 0) {
+          countryStrip.innerHTML = countryResults
+            .map(item => `<span class="country-chip" title="${item.code}">${codeToFlag(item.code)} ${item.code} <strong>${item.count.toLocaleString()}</strong></span>`)
+            .join('');
+        } else if (visitorCountryCode) {
+          countryStrip.innerHTML = `<span class="country-chip">${codeToFlag(visitorCountryCode)} ${visitorCountryName} <strong>1</strong></span>`;
+        }
       }
     })();
 
