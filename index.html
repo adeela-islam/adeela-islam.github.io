@@ -102,18 +102,21 @@
       background-position: 0 0, 10px 10px;
     }
 
-    /* Editorial Links (Zero Blue) */
+    /* Editorial Links: Weight-based at rest, soft surface highlight on hover */
     a {
       color: var(--ink);
+      font-weight: 500;
       text-decoration: none;
-      border-bottom: 1px solid var(--link-underline);
-      transition: border-color 0.2s ease, opacity 0.2s ease;
+      border-bottom: none;
+      border-radius: 4px;
+      padding: 1px 3px;
+      margin: 0 -3px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-
+    
     a:hover {
-      border-bottom-color: var(--link-hover-underline);
+      background-color: var(--surface-subtle);
     }
-
     /* Fast Sticky Navigation with Scroll-Spy */
     nav {
       position: sticky;
@@ -976,7 +979,7 @@
           </li>
           <li class="news-row">
             <span class="news-date">Sep 2025</span>
-            <span>Attended the <a href="https://www.m2lschool.org/" target="_blank">Mediterranean Machine Learning Summer School</a> in Split, Croatia.</span>
+            <span>Attended the <a href="https://www.m2lschool.org/" target="_blank">Mediterranean Machine Learning (M2L) Summer School</a> in Split, Croatia.</span>
           </li>
           <li class="news-row">
             <span class="news-date">Sep 2025</span>
