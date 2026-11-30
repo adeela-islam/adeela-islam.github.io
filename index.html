@@ -1,159 +1,242 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Adeela Islam | Homepage</title>
+  <title>Adeela Islam | Computational Vision Researcher</title>
   
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%231e293b%22/><text x=%2250%22 y=%2259%22 font-size=%2242%22 font-family=%22sans-serif%22 font-weight=%22bold%22 fill=%22white%22 text-anchor=%22middle%22>AI</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%231e293b%22/><text x=%2250%22 y=%2264%22 font-size=%2244%22 font-family=%22sans-serif%22 font-weight=%22700%22 fill=%22white%22 text-anchor=%22middle%22>AI</text></svg>">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   
   <style>
-    :root {
-      --primary: #1e293b;       /* Balanced dark charcoal / slate */
+    /* Theme Variables */
+    :root, [data-theme="light"] {
+      --primary: #1e293b;
       --primary-hover: #0f172a;
-      --bg: #f8f9fa;            /* Crisp light gray */
-      --heading: #0f172a;       /* Deep slate for headers */
-      --text: #334155;          /* Softer slate for body text */
-      --mute: #64748b;          /* Muted slate for secondary text */
-      --card-bg: #ffffff;       
-      --border: #e2e8f0;        
-      --border-radius: 12px;
-      
-      --tag-bg: #f1f5f9;        
-      --tag-text: #1e293b;      
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --bg: #f8fafc;
+      --nav-bg: rgba(248, 250, 252, 0.82);
+      --heading: #0f172a;
+      --text: #334155;
+      --mute: #64748b;
+      --card-bg: #ffffff;
+      --card-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --border-hover: #cbd5e1;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 10px 30px -5px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 40px -10px rgba(15, 23, 42, 0.12);
+      --tag-bg: #f1f5f9;
+      --tag-text: #334155;
+      --avatar-border: #ffffff;
+      --border-radius: 16px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    
-    html { scroll-behavior: smooth; }
+    [data-theme="dark"] {
+      --primary: #f1f5f9;
+      --primary-hover: #ffffff;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.12);
+      --bg: #0b1120;
+      --nav-bg: rgba(11, 17, 32, 0.82);
+      --heading: #f8fafc;
+      --text: #cbd5e1;
+      --mute: #94a3b8;
+      --card-bg: #111827;
+      --card-subtle: #1e293b;
+      --border: #1e293b;
+      --border-hover: #334155;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 30px -5px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+      --tag-bg: #1e293b;
+      --tag-text: #cbd5e1;
+      --avatar-border: #1e293b;
+    }
 
-    body { 
-      font-family: 'Quicksand', 'Noto Sans SC', sans-serif;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.7;
       -webkit-font-smoothing: antialiased;
-      position: relative;
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    h1, h2, h3, h4, h5 { 
-      font-weight: 700; 
+    h1, h2, h3, h4, h5 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
       color: var(--heading);
+      letter-spacing: -0.02em;
     }
 
-    /* Nav */
-    nav { 
-      position: sticky; 
-      top: 0; 
-      z-index: 50; 
-      background: rgba(248, 249, 250, 0.85);
-      backdrop-filter: blur(12px);
+    /* Navigation */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
-      padding: 15px 0;
-    }
-    
-    .nav-content {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px;
-      display: flex;
-      justify-content: flex-end;
-      gap: 20px;
+      padding: 14px 0;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
     }
 
-    nav a { 
-      text-decoration: none; 
-      color: var(--mute); 
-      font-weight: 600; 
-      font-size: 15px;
-      padding: 8px 16px; 
-      border-radius: 8px; 
+    .nav-content {
+      max-width: 1280px;
+      width: 92%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--heading);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--mute);
+      font-weight: 500;
+      font-size: 14.5px;
+      padding: 8px 14px;
+      border-radius: 10px;
       transition: all 0.2s ease;
     }
-    
-    nav a:hover { 
-      color: var(--primary); 
-      background: rgba(30, 41, 59, 0.05); 
+
+    .nav-links a:hover {
+      color: var(--heading);
+      background: var(--accent-soft);
     }
 
-    /* Layout */
-    .container { 
-      max-width: 1100px; 
-      margin: 40px auto; 
-      padding: 0 24px; 
+    /* Theme Switch Button */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      margin-left: 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--heading);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Wider Main Container */
+    .container {
+      max-width: 1280px;
+      width: 92%;
+      margin: 48px auto;
       display: flex;
-      gap: 60px;
+      gap: 68px;
       align-items: flex-start;
       min-height: 80vh;
     }
 
     /* Sidebar */
     .sidebar {
-      width: 300px;
+      width: 310px;
       flex-shrink: 0;
       position: sticky;
-      top: 100px;
+      top: 104px;
       text-align: left;
     }
 
-    .avatar-wrap { 
-      position: relative; 
-      width: 180px; 
-      height: 180px; 
+    .avatar-wrap {
+      position: relative;
+      width: 190px;
+      height: 190px;
       margin-bottom: 24px;
     }
 
     .avatar-wrap::before {
       content: '';
       position: absolute;
-      inset: -4px;
-      background: linear-gradient(135deg, #1e293b, #94a3b8);
+      inset: -6px;
+      background: linear-gradient(135deg, var(--accent), #818cf8);
       border-radius: 50%;
       z-index: 0;
-      opacity: 0.15;
-      filter: blur(12px);
+      opacity: 0.22;
+      filter: blur(14px);
     }
 
-    .avatar { 
-      width: 100%; 
-      height: 100%; 
-      border-radius: 50%; 
-      border: 4px solid white;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08); 
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 4px solid var(--avatar-border);
+      box-shadow: var(--shadow-md);
       object-fit: cover;
       position: relative;
       z-index: 1;
       background: var(--border);
-      -webkit-user-select: none; /* Safari */
-      -moz-user-select: none;    /* Firefox */
-      -ms-user-select: none;     /* IE/Edge */
-      user-select: none;         /* Standard */
-      
-      -webkit-touch-callout: none; /* iOS Safari (disables save menu on long press) */
-      pointer-events: none;       /* Disables mouse interaction entirely (clicks, right-clicks, drags) */
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      pointer-events: none;
+      transition: border-color 0.3s ease;
     }
 
-    .sidebar h1 { 
-      font-size: 36px; 
-      line-height: 1.2;
-      margin-bottom: 6px; 
-    }
-    
-    .sidebar .subtitle { 
-      font-size: 16px; 
-      color: var(--primary); 
-      font-weight: 600; 
-      margin-bottom: 16px; 
+    .sidebar h1 {
+      font-size: 34px;
+      line-height: 1.15;
+      margin-bottom: 8px;
     }
 
-    /* Round Icons */
+    .sidebar .subtitle {
+      font-size: 15.5px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .sidebar .affiliation {
+      font-size: 14px;
+      color: var(--mute);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    /* Social Icon Buttons */
     .icon-links {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 24px;
       flex-wrap: wrap;
     }
@@ -162,23 +245,23 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       background: var(--card-bg);
       border: 1px solid var(--border);
       color: var(--mute);
       text-decoration: none;
-      transition: all 0.25s ease;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+      transition: all 0.22s ease;
+      box-shadow: var(--shadow-sm);
     }
 
     .icon-btn:hover {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-      transform: translateY(-3px);
-      box-shadow: 0 6px 14px rgba(30, 41, 59, 0.2);
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
     }
 
     /* Main Content */
@@ -187,116 +270,146 @@
       min-width: 0;
     }
 
-    .section-title { 
-      font-size: 28px; 
-      margin-bottom: 25px; 
+    section {
+      margin-bottom: 64px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      margin-bottom: 24px;
       position: relative;
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .section-title::after {
       content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 40%;
-      height: 4px;
-      background: var(--primary);
-      border-radius: 2px;
-      opacity: 0.5;
+      display: block;
+      width: 36px;
+      height: 3.5px;
+      background: var(--accent);
+      border-radius: 99px;
+      opacity: 0.85;
     }
 
-    section { margin-bottom: 60px; }
-
-    /* Cards */
+    /* Card Styling */
     .card-style {
       background: var(--card-bg);
-      padding: 24px;
+      padding: 28px 32px;
       border-radius: var(--border-radius);
       border: 1px solid var(--border);
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
     }
 
-    .about-text { font-size: 16px; line-height: 1.8; }
+    .about-text {
+      font-size: 15.8px;
+      line-height: 1.8;
+    }
 
-    /* Scrollable News Section */
+    .about-text a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .about-text a:hover {
+      border-bottom-color: var(--accent);
+    }
+
+    /* News Section */
     .news-container {
-      max-height: 320px;          /* Controls how tall the box is before scrolling starts */
-      overflow-y: auto;          /* Enables vertical scrolling */
-      padding-right: 8px;        /* Space for scrollbar */
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 12px;
     }
 
-    /* Custom scrollbar styling for a cleaner look */
     .news-container::-webkit-scrollbar {
-      width: 6px;
+      width: 5px;
     }
     .news-container::-webkit-scrollbar-track {
-      background: #f1f5f9;
-      border-radius: 4px;
+      background: transparent;
     }
     .news-container::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 4px;
-    }
-    .news-container::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+      background: var(--border-hover);
+      border-radius: 99px;
     }
 
-    .news-list { list-style: none; }
+    .news-list {
+      list-style: none;
+    }
+
     .news-item {
       display: flex;
       gap: 20px;
-      margin-bottom: 16px;
-      font-size: 15px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 14.8px;
       align-items: baseline;
     }
-    .news-item:last-child { margin-bottom: 0; }
+
+    .news-item:first-child {
+      padding-top: 0;
+    }
+
+    .news-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
     .news-date {
-      font-weight: 700;
-      min-width: 90px;
-      color: var(--primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 88px;
+      color: var(--accent);
       flex-shrink: 0;
     }
+
     .news-item a {
-      color: var(--primary);
+      color: var(--heading);
       text-decoration: none;
       font-weight: 600;
+      border-bottom: 1px solid var(--border-hover);
       transition: all 0.2s ease;
     }
+
     .news-item a:hover {
-      color: var(--primary-hover);
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      color: var(--accent);
+      border-bottom-color: var(--accent);
     }
 
     /* Publications */
     .pub-list {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 22px;
     }
 
     .pub-item {
       display: flex;
-      gap: 25px;
+      gap: 28px;
       align-items: center;
-      transition: all 0.3s ease;
+      padding: 24px 28px;
     }
 
-    .pub-item:hover { 
-      transform: translateX(4px);
-      box-shadow: 0 12px 24px rgba(30, 41, 59, 0.06);
-      border-color: rgba(30, 41, 59, 0.2);
+    .pub-item:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-hover);
     }
 
     .pub-thumb {
-      width: 180px;
+      width: 210px;
       flex-shrink: 0;
-      border-radius: 6px;
+      border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #fafafa;
-      box-shadow: 2px 2px 8px rgba(0,0,0,0.04);
+      background: var(--card-subtle);
       cursor: zoom-in;
     }
 
@@ -305,205 +418,261 @@
       height: auto;
       display: block;
       object-fit: cover;
-      transition: transform 0.3s;
+      transition: transform 0.35s ease;
     }
-    
+
     .pub-thumb:hover img {
       transform: scale(1.04);
     }
 
-    .pub-body { flex: 1; min-width: 0; }
-    
-    .pub-title { 
-      font-size: 18px; 
-      font-weight: 600; 
-      line-height: 1.3; 
-      margin-bottom: 6px; 
-      color: #111;
+    .pub-body {
+      flex: 1;
+      min-width: 0;
     }
-    
-    .pub-authors { font-size: 14px; margin-bottom: 6px; color: #555; }
-    .pub-authors u { color: #111; font-weight: 600; text-decoration-color: #aaa; text-underline-offset: 3px; }
-    .pub-venue { font-size: 14px; color: var(--mute); margin-bottom: 10px; font-style: italic; }
-    
-    .pub-tags { margin-bottom: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .pub-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 6px;
+      color: var(--heading);
+    }
+
+    .pub-authors {
+      font-size: 14.2px;
+      margin-bottom: 5px;
+      color: var(--mute);
+    }
+
+    .pub-authors u {
+      color: var(--heading);
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1.5px solid var(--accent);
+    }
+
+    .pub-venue {
+      font-size: 13.8px;
+      color: var(--mute);
+      margin-bottom: 12px;
+      font-style: italic;
+    }
+
+    .pub-tags {
+      margin-bottom: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .ptag {
       display: inline-block;
-      padding: 3px 12px;
+      padding: 3px 11px;
       border-radius: 99px;
-      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
       font-weight: 600;
-      background-color: var(--tag-bg);
-      color: var(--tag-text);
-      border: 1px solid var(--border);
+      background-color: var(--accent-soft);
+      color: var(--accent);
     }
 
-    /* Buttons */
-    .pub-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+    /* Action Pills */
+    .pub-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .pbtn {
-      padding: 4px 12px; 
-      font-size: 11px; 
-      font-weight: 600; 
-      border: 1px solid #475569;
+      padding: 5px 13px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      border: 1px solid var(--border-hover);
       background: transparent;
-      border-radius: 4px; 
-      text-decoration: none; 
-      color: #334155; 
-      transition: all 0.2s; 
+      border-radius: 7px;
+      text-decoration: none;
+      color: var(--text);
+      transition: all 0.2s ease;
       cursor: pointer;
     }
-    .pbtn:hover, .pbtn.active { 
-      background: #1e293b; 
-      border-color: #1e293b;
-      color: white; 
+
+    .pbtn:hover, .pbtn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
     }
 
-    /* Inline Expand box for ABS */
+    /* Inline Abstract Drawer */
     .pub-expand {
       display: none;
-      margin-top: 12px;
-      padding: 14px;
-      background: #f8fafc;
-      border-left: 3px solid var(--primary);
-      border-radius: 6px;
-      font-size: 14px;
-      color: #444;
+      margin-top: 14px;
+      padding: 16px 18px;
+      background: var(--card-subtle);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      font-size: 14.2px;
+      color: var(--text);
+      line-height: 1.65;
       animation: fadeIn 0.22s ease;
     }
-    .pub-expand p { margin: 0; }
+
     .expand-label {
+      font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--accent);
       text-transform: uppercase;
+      letter-spacing: 0.05em;
       margin-bottom: 6px;
       display: block;
     }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(-4px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* Pop-up Modal Styling (for BibTeX only) */
+    /* BibTeX Modal */
     .popup-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
       z-index: 9999;
       justify-content: center;
       align-items: center;
       padding: 20px;
     }
+
     .popup-content {
-      background: white;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
       width: 100%;
-      max-width: 650px;
+      max-width: 680px;
       max-height: 85vh;
       border-radius: var(--border-radius);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      box-shadow: var(--shadow-lg);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       animation: zoomIn 0.2s ease;
     }
+
     .popup-header {
       padding: 16px 24px;
       border-bottom: 1px solid var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: #f8fafc;
+      background: var(--card-subtle);
     }
+
     .popup-title {
-      font-size: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--heading);
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
+
     .popup-close {
       background: transparent;
       border: none;
-      font-size: 22px;
+      font-size: 24px;
+      line-height: 1;
       cursor: pointer;
       color: var(--mute);
       transition: color 0.2s;
     }
-    .popup-close:hover { color: var(--heading); }
-    
+
+    .popup-close:hover {
+      color: var(--heading);
+    }
+
     .popup-body {
       padding: 24px;
       overflow-y: auto;
-      font-size: 14px;
-      color: var(--text);
-      line-height: 1.7;
     }
+
     .popup-body pre {
       white-space: pre-wrap;
       word-break: break-word;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: 'JetBrains Mono', monospace;
       font-size: 13px;
-      background: #f1f5f9;
-      padding: 16px;
-      border-radius: 8px;
+      background: var(--card-subtle);
+      color: var(--text);
+      padding: 18px;
+      border-radius: 10px;
       border: 1px solid var(--border);
+      line-height: 1.6;
     }
-    
+
     .popup-footer {
-      padding: 12px 24px;
+      padding: 14px 24px;
       border-top: 1px solid var(--border);
-      background: #f8fafc;
+      background: var(--card-subtle);
       display: flex;
       justify-content: flex-end;
     }
-    
+
     .copy-btn {
-      padding: 6px 16px;
+      padding: 8px 18px;
       font-size: 13px;
       font-weight: 600;
-      background: var(--primary);
-      color: white;
+      background: var(--accent);
+      color: #ffffff;
       border: none;
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: opacity 0.2s;
     }
-    .copy-btn:hover { background: var(--primary-hover); }
+
+    .copy-btn:hover {
+      opacity: 0.9;
+    }
 
     /* Image Zoom Modal */
     .image-modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.85);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(6px);
       z-index: 9999;
       justify-content: center;
       align-items: center;
       padding: 40px;
     }
+
     .image-modal img {
       max-width: 90%;
       max-height: 90%;
-      border-radius: 8px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
       cursor: zoom-out;
     }
+
     @keyframes zoomIn {
-      from { opacity: 0; transform: scale(0.95); }
+      from { opacity: 0; transform: scale(0.96); }
       to   { opacity: 1; transform: scale(1); }
     }
 
-    /* Footer */
+    /* Footer & Visitor Counter */
     footer {
       border-top: 1px solid var(--border);
-      padding: 30px 24px;
+      padding: 28px 0;
       margin-top: 40px;
       background: var(--card-bg);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
     }
+
     .footer-content {
-      max-width: 1100px;
+      max-width: 1280px;
+      width: 92%;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
@@ -512,39 +681,85 @@
       color: var(--mute);
     }
 
+    .visitor-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--card-subtle);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .visitor-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
     /* Scroll to Top Button */
     #backToTop {
       position: fixed;
       bottom: 30px;
       right: 30px;
-      width: 45px;
-      height: 45px;
-      background-color: var(--primary);
-      color: white;
-      border: none;
-      border-radius: 50%;
-      font-size: 20px;
+      width: 44px;
+      height: 44px;
+      background-color: var(--card-bg);
+      color: var(--heading);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       cursor: pointer;
       display: none;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      transition: background-color 0.3s, transform 0.3s;
+      box-shadow: var(--shadow-md);
+      transition: all 0.25s ease;
       z-index: 100;
     }
+
     #backToTop:hover {
-      background-color: var(--primary-hover);
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
       transform: translateY(-3px);
     }
 
-    /* Responsive */
-    @media (max-width: 850px) {
-      .container { flex-direction: column; gap: 40px; }
-      .sidebar { width: 100%; position: static; text-align: center; display: flex; flex-direction: column; align-items: center; }
-      .icon-links { justify-content: center; }
-      .pub-item { flex-direction: column; align-items: flex-start; }
-      .pub-thumb { width: 100%; max-width: 240px; }
-      .footer-content { flex-direction: column; gap: 16px; text-align: center; }
+    /* Responsive Breakpoints */
+    @media (max-width: 920px) {
+      .container {
+        flex-direction: column;
+        gap: 40px;
+        margin: 32px auto;
+      }
+      .sidebar {
+        width: 100%;
+        position: static;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .icon-links {
+        justify-content: center;
+      }
+      .pub-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .pub-thumb {
+        width: 100%;
+        max-width: 280px;
+      }
+      .footer-content {
+        flex-direction: column;
+        gap: 14px;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -552,23 +767,44 @@
 
   <nav>
     <div class="nav-content">
-      <a href="#about">About</a>
-      <a href="#news">News</a>
-      <a href="#publications">Publications</a>
-      <a href="mailto:adeela.islam@iit.it">Contact</a>
+      <a href="#top" class="nav-brand">Adeela Islam</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#news">News</a>
+        <a href="#publications">Publications</a>
+        <a href="mailto:adeela.islam@iit.it">Contact</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Switch Theme">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sunIcon" style="display: none;" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
     </div>
   </nav>
 
   <div class="container">
     
     <aside class="sidebar">
-      <div class="avatar-wrap" style="position: relative; display: inline-block;">
-        <img src="images/profile.jpg" class="avatar" alt="Profile Picture">
-        
-        <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10;"></div>
+      <div class="avatar-wrap">
+        <img src="images/profile.jpg" class="avatar" alt="Adeela Islam">
+        <div style="position: absolute; inset: 0; z-index: 10;"></div>
       </div>
       <h1>Adeela Islam</h1>
-      <div class="subtitle">Doctoral Researcher @ IIT</div>
+      <div class="subtitle">Doctoral Researcher</div>
+      <div class="affiliation">Italian Institute of Technology (IIT)<br>Genoa, Italy</div>
       
       <div class="icon-links">
         <a href="mailto:adeela.islam@iit.it" class="icon-btn" title="Email">
@@ -600,13 +836,14 @@
         <h2 class="section-title">About Me</h2>
         <div class="card-style about-text">
           <p style="margin-bottom: 16px;">
-    I am a final-year PhD student in Computational Vision at the <strong><a href="https://www.iit.it/" target="_blank" style="color: var(--primary); text-decoration: none;">Italian Institute of Technology (IIT)</a></strong> in Genoa, Italy, advised by <a href="https://scholar.google.com/citations?user=LUzvbGIAAAAJ&hl=en" target="_blank" style="color: var(--primary); text-decoration: none;">Dr. Alessio Del Bue</a> and <a href="https://www.vittoriomurino.com/" target="_blank" style="color: var(--primary); text-decoration: none;">Prof. Dr. Vittorio Murino</a>. Previously, I was a Visiting Doctoral Researcher at the <strong><a href="https://www.mpi-inf.mpg.de/" target="_blank" style="color: var(--primary); text-decoration: none;">Max-Planck-Institut für Informatik</a></strong> in Germany,  under the supervision of <a href="https://people.mpi-inf.mpg.de/~golyanik/" target="_blank" style="color: var(--primary); text-decoration: none;">Dr. Vladislav Golyanik</a> and <a href="https://people.mpi-inf.mpg.de/~theobalt/" target="_blank" style="color: var(--primary); text-decoration: none;">Prof. Christian Theobalt</a>.
-    </p>
-    <p style="margin-bottom: 16px;">
-My research focuses on 3D Computer Vision, Spatial Reasoning, and Generative Modeling, leveraging foundation models and multimodal representations for applications in shape correspondence, autonomous reassembly, robotic vision, and cultural heritage.    </p>
-    <p>
-        Prior to this, I served as a Researcher and Lecturer at the <a href="http://pu.edu.pk/" target="_blank" style="color: var(--primary); text-decoration: none; font-weight: 600;">University of the Punjab</a>, where I worked across handwritten document analysis, language generation, and medical imaging, and received my master’s degree in Computer Science from the same institution.
-    </p>
+            I am a final-year PhD student in Computational Vision at the <strong><a href="https://www.iit.it/" target="_blank">Italian Institute of Technology (IIT)</a></strong> in Genoa, Italy, advised by <a href="https://scholar.google.com/citations?user=LUzvbGIAAAAJ&hl=en" target="_blank">Dr. Alessio Del Bue</a> and <a href="https://www.vittoriomurino.com/" target="_blank">Prof. Dr. Vittorio Murino</a>. Previously, I was a Visiting Doctoral Researcher at the <strong><a href="https://www.mpi-inf.mpg.de/" target="_blank">Max-Planck-Institut für Informatik</a></strong> in Germany, under the supervision of <a href="https://people.mpi-inf.mpg.de/~golyanik/" target="_blank">Dr. Vladislav Golyanik</a> and <a href="https://people.mpi-inf.mpg.de/~theobalt/" target="_blank">Prof. Christian Theobalt</a>.
+          </p>
+          <p style="margin-bottom: 16px;">
+            My research focuses on 3D Computer Vision, Spatial Reasoning, and Generative Modeling, leveraging foundation models and multimodal representations for applications in shape correspondence, autonomous reassembly, robotic vision, and cultural heritage.
+          </p>
+          <p>
+            Prior to this, I served as a Researcher and Lecturer at the <a href="http://pu.edu.pk/" target="_blank">University of the Punjab</a>, where I worked across handwritten document analysis, language generation, and medical imaging, and received my master’s degree in Computer Science from the same institution.
+          </p>
         </div>
       </section>
 
@@ -734,7 +971,7 @@ My research focuses on 3D Computer Vision, Spatial Reasoning, and Generative Mod
               <div class="pub-venue">Advances in Neural Information Processing Systems (NeurIPS), 2024</div>
               <div class="pub-tags">
                 <span class="ptag">NeurIPS 2024</span>
-                <span class="ptag">Dataset & Benchmark</span>
+                <span class="ptag">Dataset &amp; Benchmark</span>
               </div>
               <div class="pub-btns">
                 <button class="pbtn abs-btn">ABS</button>
@@ -783,10 +1020,11 @@ My research focuses on 3D Computer Vision, Spatial Reasoning, and Generative Mod
     </main>
   </div>
 
+  <!-- BibTeX Modal -->
   <div class="popup-modal" id="popupModal">
     <div class="popup-content">
       <div class="popup-header">
-        <span class="popup-title">BibTeX</span>
+        <span class="popup-title">BibTeX Citation</span>
         <button class="popup-close" id="popupClose">&times;</button>
       </div>
       <div class="popup-body" id="popupBody"></div>
@@ -796,24 +1034,77 @@ My research focuses on 3D Computer Vision, Spatial Reasoning, and Generative Mod
     </div>
   </div>
 
+  <!-- Image Zoom Modal -->
   <div class="image-modal" id="imageModal">
     <img id="modalImg" src="" alt="Enlarged thumbnail">
   </div>
 
   <footer>
     <div class="footer-content">
-      <div>&copy; 2026 Adeela Islam.</div>
-      <div id="last-updated"></div>
+      <div>&copy; 2026 Adeela Islam. All rights reserved.</div>
+      <div class="visitor-badge" title="Total Page Visits">
+        <span class="visitor-dot"></span>
+        <span>Visitors: <strong id="visitorCount">...</strong></span>
+      </div>
     </div>
   </footer>
 
   <button id="backToTop" title="Go to top">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 19V5M5 12l7-7 7 7"/>
     </svg>
   </button>
 
   <script>
+    // 1. Theme Switcher (with LocalStorage & OS Preference)
+    const themeToggle = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+    const htmlEl = document.documentElement;
+
+    function applyTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      if (theme === 'dark') {
+        sunIcon.style.display = 'block';
+        moonIcon.style.display = 'none';
+      } else {
+        sunIcon.style.display = 'none';
+        moonIcon.style.display = 'block';
+      }
+    }
+
+    const savedTheme = localStorage.getItem('theme') ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+    });
+
+    // 2. Visitor Counter (Global Counter via CounterAPI)
+    (function initVisitorCounter() {
+      const countEl = document.getElementById('visitorCount');
+      // Uses a unique namespace & key for your homepage
+      fetch('https://api.counterapi.dev/v1/adeela-islam-homepage/visits/up')
+        .then(res => res.json())
+        .then(data => {
+          if (data && typeof data.count === 'number') {
+            countEl.textContent = data.count.toLocaleString();
+          } else {
+            throw new Error('Invalid response');
+          }
+        })
+        .catch(() => {
+          // Graceful fallback if offline or blocked by privacy extensions
+          let localVisits = parseInt(localStorage.getItem('fallback_visits') || '1024', 10) + 1;
+          localStorage.setItem('fallback_visits', localVisits);
+          countEl.textContent = localVisits.toLocaleString();
+        });
+    })();
+
+    // 3. Publication Database & Interactive Buttons
     const paperDatabase = {
       "eccv2026": {
         bib: `@inproceedings{islam2026em3rf,\n  title={E-M3RF: An Equivariant Multimodal 3D Re-assembly Framework},\n  author={Islam, Adeela and Fiorini, Stefano and Lecha, Manuel and Tsesmelis, Theodore and James, Stuart and Morerio, Pietro and Del Bue, Alessio},\n  booktitle={European Conference on Computer Vision (ECCV)},\n  year={2026}\n}`
@@ -840,7 +1131,6 @@ My research focuses on 3D Computer Vision, Spatial Reasoning, and Generative Mod
         e.preventDefault();
         const absBox = pubItem.querySelector('.pub-expand');
         const isOpen = absBox.style.display === 'block';
-        
         pubItem.querySelectorAll('.abs-btn').forEach(btn => btn.classList.toggle('active', !isOpen));
         absBox.style.display = isOpen ? 'none' : 'block';
       }
@@ -852,6 +1142,7 @@ My research focuses on 3D Computer Vision, Spatial Reasoning, and Generative Mod
       }
     });
 
+    // 4. Modals & Utilities
     const popupModal = document.getElementById('popupModal');
     const popupBody = document.getElementById('popupBody');
     const popupClose = document.getElementById('popupClose');
@@ -869,10 +1160,11 @@ My research focuses on 3D Computer Vision, Spatial Reasoning, and Generative Mod
     }
 
     popupClose.addEventListener('click', closePopup);
-    popupModal.addEventListener('click', function(e) {
+    popupModal.addEventListener('click', (e) => {
       if (e.target === popupModal) closePopup();
     });
-    document.addEventListener('keydown', function(e) {
+
+    document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closePopup();
         document.getElementById('imageModal').style.display = 'none';
@@ -896,31 +1188,19 @@ My research focuses on 3D Computer Vision, Spatial Reasoning, and Generative Mod
       });
     });
 
-    imageModal.addEventListener('click', function() {
+    imageModal.addEventListener('click', () => {
       imageModal.style.display = 'none';
     });
 
     const backToTopBtn = document.getElementById("backToTop");
-    window.onscroll = function() {
-      if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
-        backToTopBtn.style.display = "flex";
-      } else {
-        backToTopBtn.style.display = "none";
-      }
-    };
-    backToTopBtn.addEventListener("click", function() {
+    window.addEventListener('scroll', () => {
+      backToTopBtn.style.display = (window.scrollY > 300) ? "flex" : "none";
+    });
+    backToTopBtn.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
-    document.querySelector('.avatar').addEventListener('contextmenu', function(e) {
-  e.preventDefault();
-});
 
-    // Automatically update footer month and year
-document.getElementById('last-updated').textContent =
-  'Last updated: ' + new Date().toLocaleDateString('en-US', {
-    month: 'long',
-    year: 'numeric'
-  });
+    document.querySelector('.avatar').addEventListener('contextmenu', e => e.preventDefault());
   </script>
 </body>
 </html>
