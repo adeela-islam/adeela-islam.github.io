@@ -1404,8 +1404,8 @@
 
     trackedSections.forEach(sec => spyObserver.observe(sec));
 
-    // 3. Deferred Private Visitor Counter (Runs after initial render so page is instant)
-    setTimeout(async function trackVisitors() {
+    // 3. Fast & Resilient Private Visitor Counter (?stats=1 to view)
+    (async function trackVisitors() {
       const NAMESPACE = 'adeela-islam-academic';
       const visitorPanel = document.getElementById('visitorPanel');
       const hideStatsBtn = document.getElementById('hideStatsBtn');
@@ -1436,56 +1436,58 @@
         return String.fromCodePoint(...[...code.toUpperCase()].map(c => 127397 + c.charCodeAt(0)));
       }
 
-      fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/total/up`)
+      // Total & Today counters (keepalive ensures completion if tab closes quickly)
+      fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/total/up`, { keepalive: true })
         .then(r => r.json())
         .then(d => {
-          if (isOwner) totalEl.textContent = (typeof d.count === 'number') ? d.count.toLocaleString() : '1';
+          if (isOwner && typeof d.count === 'number') totalEl.textContent = d.count.toLocaleString();
         })
-        .catch(() => {
-          const localTotal = parseInt(localStorage.getItem('v_total') || '0', 10) + 1;
-          localStorage.setItem('v_total', localTotal);
-          if (isOwner) totalEl.textContent = localTotal.toLocaleString();
-        });
+        .catch(() => {});
 
-      fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/day-${todayKey}/up`)
+      fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/day-${todayKey}/up`, { keepalive: true })
         .then(r => r.json())
         .then(d => {
-          if (isOwner) todayEl.textContent = (typeof d.count === 'number') ? d.count.toLocaleString() : '1';
+          if (isOwner && typeof d.count === 'number') todayEl.textContent = d.count.toLocaleString();
         })
-        .catch(() => {
-          const storedDate = localStorage.getItem('v_date');
-          const localToday = storedDate === todayKey ? parseInt(localStorage.getItem('v_today') || '0', 10) + 1 : 1;
-          localStorage.setItem('v_date', todayKey);
-          localStorage.setItem('v_today', localToday);
-          if (isOwner) todayEl.textContent = localToday.toLocaleString();
-        });
+        .catch(() => {});
 
-      const trackedCountries = ['IT', 'DE', 'PK', 'US', 'GB', 'FR', 'CH', 'CN', 'IN', 'CA', 'NL', 'ES', 'JP', 'KR', 'AU'];
-      let visitorCountryCode = null;
-      let visitorCountryName = null;
-
-      try {
-        const geoRes = await fetch('https://ipapi.co/json/');
-        const geo = await geoRes.json();
-        if (geo && geo.country_code) {
-          visitorCountryCode = geo.country_code.toUpperCase();
-          visitorCountryName = geo.country_name || visitorCountryCode;
-        }
-      } catch (e) {
-        try {
-          const geoRes2 = await fetch('https://ipwho.is/');
-          const geo2 = await geoRes2.json();
-          if (geo2 && geo2.country_code) {
-            visitorCountryCode = geo2.country_code.toUpperCase();
-            visitorCountryName = geo2.country || visitorCountryCode;
+      // Multi-fallback country lookup (resistant to rate limits & ad-blockers)
+      async function detectCountry() {
+        const providers = [
+          async () => {
+            const r = await fetch('https://api.country.is/');
+            const d = await r.json();
+            return d && d.country ? d.country.toUpperCase() : null;
+          },
+          async () => {
+            const r = await fetch('https://get.geojs.io/v1/ip/country.json');
+            const d = await r.json();
+            return d && d.country ? d.country.toUpperCase() : null;
+          },
+          async () => {
+            const r = await fetch('https://ipwho.is/');
+            const d = await r.json();
+            return d && d.country_code ? d.country_code.toUpperCase() : null;
           }
-        } catch (_) {}
+        ];
+
+        for (const provider of providers) {
+          try {
+            const code = await provider();
+            if (code && code.length === 2) return code;
+          } catch (_) {}
+        }
+        return null;
       }
+
+      const visitorCountryCode = await detectCountry();
+      const trackedCountries = ['IT', 'PK', 'DE', 'US', 'GB', 'FR', 'CH', 'CN', 'IN', 'CA', 'NL', 'ES', 'JP', 'KR', 'AU'];
 
       if (visitorCountryCode && !trackedCountries.includes(visitorCountryCode)) {
         trackedCountries.unshift(visitorCountryCode);
       }
 
+      // Public visitors only ping their own country (1 call); owner fetches all countries
       const countriesToFetch = isOwner ? trackedCountries : (visitorCountryCode ? [visitorCountryCode] : []);
       const countryResults = [];
 
@@ -1495,7 +1497,7 @@
             ? `https://api.counterapi.dev/v1/${NAMESPACE}/country-${code}/up`
             : `https://api.counterapi.dev/v1/${NAMESPACE}/country-${code}`;
           try {
-            const res = await fetch(endpoint);
+            const res = await fetch(endpoint, { keepalive: true });
             if (!res.ok) return;
             const data = await res.json();
             if (data && typeof data.count === 'number' && data.count > 0) {
@@ -1511,11 +1513,9 @@
           countryStrip.innerHTML = countryResults
             .map(item => `<span class="country-chip" title="${item.code}">${codeToFlag(item.code)} ${item.code} <strong>${item.count.toLocaleString()}</strong></span>`)
             .join('');
-        } else if (visitorCountryCode) {
-          countryStrip.innerHTML = `<span class="country-chip">${codeToFlag(visitorCountryCode)} ${visitorCountryName} <strong>1</strong></span>`;
         }
       }
-    }, 1200);
+    })();
 
     // 4. Publication BibTeX Database
     const paperDatabase = {
